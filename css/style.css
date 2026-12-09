@@ -950,6 +950,12 @@ main > .next-sec { padding: 8px 0 var(--sec); }
 .kcol-2 .kcol-bars em { position: absolute; left: 0; right: 0; bottom: 100%; padding-bottom: 3px; text-align: center; font-size: 15px; font-style: normal; font-weight: 700; }
 .kcol-2 .kcol-x { justify-content: space-around; margin-top: -4px; }
 .kcol-2 .kb { margin: 0 -16px -10px; min-height: 58px; }
+.kcol-g .kcol-bars { gap: 18px; }
+.kcol-g .kcol-bars > span { flex: 1; display: flex; align-items: flex-end; gap: 4px; height: 100%; }
+.kcol-g .kcol-x { justify-content: space-around; }
+.kc-key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; font-weight: 500; }
+.kc-key span { display: inline-flex; align-items: center; gap: 6px; }
+.kc-key span::before { content: ""; width: 10px; height: 10px; background: var(--c); }
 /* 도형 속 숫자: 면적이 값에 비례하는 원 */
 .kcirc { grid-template-columns: 1fr .806fr; align-items: end; gap: 8px; }
 .kcirc > div { aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; gap: 4px; text-align: center; background: var(--s); }
