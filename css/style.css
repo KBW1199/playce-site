@@ -976,6 +976,7 @@ main > .next-sec { padding: 8px 0 var(--sec); }
 .buyers { grid-column: span 7; display: grid; gap: 12px; }
 .rs-buy > .gcard { grid-column: span 5; }
 .rs-buy > .gcard .kc { margin-block: auto; }
+.rs-buy-only .buyers { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .buyer { display: grid; row-gap: 6px; align-content: start; padding: 22px 26px 24px; border-radius: 20px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
 .b-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
 .b-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2); }
@@ -1001,5 +1002,6 @@ main > .next-sec { padding: 8px 0 var(--sec); }
 @media (max-width: 639px) {
   .rs-three > * { grid-column: 1 / -1; }
   .gcard { padding: 22px 20px 18px; border-radius: 20px; }
+  .rs-buy-only .buyers { grid-template-columns: 1fr; }
   .buyer { padding: 20px; }
 }
