@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="ko" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYCE 플레이스 · 펠트 놀이 모듈</title>
+<meta name="claude:search" content="PET 펠트 아이 놀이 모듈 14종을 소개하는 제품 사이트입니다. 메뉴의 브랜드 소개, 모듈, 잇는 방법, 방 크기 재기, 플래너, 공간 예시, 자주 묻는 질문이 각각 한 페이지로 열립니다. 줄자로 잰 방의 가로·세로를 cm로 넣으면 3D 플래너에서 모듈을 600mm 칸에 맞춰 놓아 볼 수 있습니다. 흰 바탕에 펠트 색 렌더를 쓴 깔끔한 쇼핑몰형 제품 페이지와 배치 시뮬레이터입니다.">
+<meta name="description" content="PET 펠트로 만든 아이 놀이 모듈 14종. 줄자로 잰 우리 방 치수를 넣고, 600mm 그리드와 나비키로 이은 배치를 3D로 먼저 놓아 보세요.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta property="og:title" content="PLAYCE 펠트 놀이 모듈">
+<meta property="og:description" content="PET 펠트 놀이 모듈 14종을 우리 방 치수에 맞춰 먼저 배치해 보세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>/* 페이지: 주소 끝 #이름 (없거나 #top이면 첫 페이지). 맨 아래 스크립트가 이어받는다 */(function(){var h=location.hash.slice(1),P=['about','modules','system','room','planner','places','faq'];document.documentElement.setAttribute('data-route',P.indexOf(h)>=0?h:'home')})()</script>
+<script>/* 첫 화면 막: 주소에 #이 없고 움직임 줄이기가 꺼져 있을 때만 */(function(){var d=document.documentElement;if(!location.hash&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('intro')})()</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<!-- v6. 참고: shadcn/ui(바탕 토큰, 버튼, 입력, 탭, 아코디언), Magic UI(Animated Shiny Text 배지, Marquee, Number Ticker, Magic Card, Border Beam, Dot Pattern),
+     Aceternity UI(Sticky Scroll Reveal, Focus Cards), 21st.dev About Section(큰 문장 + 수치 줄). 색: 바탕은 zinc, 브랜드 색은 로고 여섯 글자 색, 제품은 펠트 색.
+     흐름: 첫 화면 막 → 히어로 → 모듈 띠 → 브랜드 소개(포지셔닝 · 자료 그래프 · 구매자) → 모듈 → 잇는 방법 → 줄자로 방 재기 → 플래너 → 공간 예시 → 자주 묻는 질문 → 푸터 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.9 12.5h9.2L17.5 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 8"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-bar">
+    <a class="skip" href="#content" id="skip">본문으로 바로 가기</a>
+    <a class="logo" href="#top"><img src="assets/img/playce-logo.webp" alt="PLAYCE 처음으로" width="2000" height="515"><span class="logo-picto" aria-hidden="true"></span></a>
+    <nav class="links" aria-label="주요 메뉴">
+      <a href="#about">브랜드 소개</a>
+      <a href="#modules">모듈</a>
+      <a href="#system">잇는 방법</a>
+      <a href="#room">방 크기 재기</a>
+      <a href="#planner">플래너</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#room">내 방에 배치하기</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i><i></i></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="전체 메뉴">
+      <a href="#top">처음으로</a>
+      <a href="#about">브랜드 소개</a>
+      <a href="#modules">모듈</a>
+      <a href="#system">잇는 방법</a>
+      <a href="#room">방 크기 재기</a>
+      <a href="#planner">플래너</a>
+      <a href="#places">공간 예시</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 첫 화면 막: 검은 화면 한가운데 큰 로고. 잠시 뒤나 스크롤·키·탭 한 번에 막이 메뉴 줄로 걷히고 로고가 메뉴의 로고 자리로 날아가 붙는다 -->
+<div class="intro-layer" id="intro" aria-hidden="true"><div class="intro-curtain"></div><div class="intro-mark"><img src="assets/img/playce-logo.webp" alt="" width="2000" height="515"></div></div>
+<script>
+(function () {
+  var d = document.documentElement, L = document.getElementById('intro');
+  if (!d.classList.contains('intro')) { L.remove(); return; }
+  var mark = L.querySelector('.intro-mark'), navLogo = document.querySelector('#nav .logo img'), gone = false, t;
+  var evs = ['wheel', 'touchmove', 'keydown', 'pointerdown', 'scroll'];
+  function on(e) { if (e.type !== 'scroll' || scrollY > 2) go(); }
+  function go() {
+    if (gone) return; gone = true; clearTimeout(t);
+    evs.forEach(function (e) { removeEventListener(e, on); });
+    var a = mark.getBoundingClientRect(), b = navLogo.getBoundingClientRect();
+    if (b.width && a.width) mark.style.transform = 'translate(' + ((b.left + b.width / 2) - (a.left + a.width / 2)) + 'px,' + ((b.top + b.height / 2) - (a.top + a.height / 2)) + 'px) scale(' + (b.width / a.width) + ')';
+    d.classList.add('intro-go'); dispatchEvent(new Event('playce:intro-go'));
+    setTimeout(function () { d.classList.add('intro-docked'); }, 850);
+    setTimeout(function () { d.classList.add('intro-done'); L.remove(); }, 1250);
+  }
+  t = setTimeout(go, 1900);
+  evs.forEach(function (e) { addEventListener(e, on, { passive: true }); });
+})();
+</script>
+
+<main id="top">
+  <section class="hero" data-page="home" aria-labelledby="hero-h" data-enter>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-head">
+        <a class="shiny" href="#about"><span class="shiny-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="shiny-t">PET 펠트로 만든 600mm 그리드 놀이 가구</span></a>
+        <h1 id="hero-h">지나고, 기대고, 숨는 <br>펠트 놀이 모듈 14종</h1>
+        <p class="lead">한 장의 펠트가 높이와 곡률에 따라 굴이 되고, 등받이가 되고, 의자가 됩니다. 줄자로 잰 우리 방 치수를 넣으면 놓일 모습을 3D로 먼저 볼 수 있어요.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#room">내 방 크기로 시작하기</a>
+          <a class="btn btn-line" href="#modules">모듈 둘러보기</a>
+        </div>
+      </div>
+      <div class="hero-stage" id="heroStage" data-product="playce-lineup" role="img" aria-label="펠트 모듈 14종을 한 줄로 늘어놓은 아이소메트릭 렌더">
+        <picture class="hero-still" aria-hidden="true"><source media="(max-width: 639px)" srcset="assets/img/hero-still-m.webp" width="684" height="780"><img src="assets/img/hero-still.webp" alt="" width="2560" height="1054" fetchpriority="high"></picture>
+        <div class="hero-card" id="heroCard" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" data-page="home" aria-hidden="true">
+    <div class="marquee" id="marquee"></div>
+  </div>
+
+  <!-- 첫 페이지: 각 페이지로 가는 타일. 그림은 그 페이지에서 쓰는 것 (js/app.js renderHomeTiles, plannerShot) -->
+  <section class="sec pages-sec" data-page="home" aria-label="PLAYCE 페이지">
+    <div class="wrap ptiles">
+      <a class="ptile pt-about" href="#about">
+        <span class="pt-k">브랜드 소개</span>
+        <h2 class="pt-t">아이 몸의 네 가지 동작에서 모양을 시작했습니다</h2>
+        <span class="pt-go">브랜드 소개 보기<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="pt-pic pt-uses" aria-hidden="true"><img src="assets/img/use-01.png" width="379" height="308" alt="" loading="lazy"><img src="assets/img/use-03.png" width="379" height="308" alt="" loading="lazy"></span>
+      </a>
+      <a class="ptile pt-mods" href="#modules">
+        <span class="pt-k">모듈</span>
+        <h2 class="pt-t">몸의 동작에서 시작한 12가지 모양</h2>
+        <span class="pt-go">모듈 보기<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="pt-pic" aria-hidden="true"><span class="hmods" id="homeMods"></span></span>
+      </a>
+      <a class="ptile pt-sys" href="#system">
+        <span class="pt-k">잇는 방법</span>
+        <h2 class="pt-t">600 그리드 위에서, 나비키 하나로 잇습니다</h2>
+        <span class="pt-go">잇는 법 보기<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="pt-pic" aria-hidden="true"><img src="assets/img/joint.webp" width="1600" height="900" alt="" loading="lazy"></span>
+      </a>
+      <a class="ptile pt-room" href="#room">
+        <span class="pt-k">방 크기 재기</span>
+        <h2 class="pt-t">줄자로 우리 방을 재 보세요</h2>
+        <span class="pt-go">방 크기 넣기<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="pt-pic" aria-hidden="true"><span class="pt-tape"><span class="tape-strip"></span><i class="tape-mark"></i></span><svg class="pt-roomsvg" id="homeRoom"></svg></span>
+      </a>
+      <a class="ptile pt-places" href="#places">
+        <span class="pt-k">공간 예시</span>
+        <h2 class="pt-t">아파트 아이방부터 어린이집까지</h2>
+        <span class="pt-go">예시 보기<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="pt-pic hplaces" id="homePlaces" aria-hidden="true"></span>
+      </a>
+      <a class="ptile pt-plan" href="#planner">
+        <span class="pt-k">플래너</span>
+        <h2 class="pt-t">방에 놓아 보기</h2>
+        <p class="pt-p">고른 모듈을 600mm 칸에 맞춰 평면과 3D로 함께 놓습니다. 지금 플래너에 놓인 방이 여기에 보입니다.</p>
+        <span class="pt-go">플래너 열기<svg aria-hidden="true"><use href="#i-chev"/></svg></span>
+        <span class="pt-pic" aria-hidden="true"><span class="pt-shot" id="homePlan"><span class="ph"></span></span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec about" id="about" data-page="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="about-top">
+        <h2 id="about-h" class="page-title">아이 몸의 네 가지 동작에서 모양을 시작했습니다</h2>
+        <div class="about-copy">
+          <p>PLAYCE는 아이가 지나가고, 기대고, 넘고, 숨는 동작에 맞춰 곡면을 세운 펠트 놀이 모듈을 만듭니다. 30mm 펠트 바닥판 위로 동작에 맞는 곡면이 솟습니다.</p>
+          <p>집이 바뀌고 아이가 자라면 풀어서 다시 잇습니다. 그래서 모듈을 고르기 전에 우리 방에 먼저 놓아 보는 플래너를 함께 만들었습니다.</p>
+        </div>
+      </div>
+      <dl class="stats-row">
+        <div><dt>모듈</dt><dd><span class="num" data-count="14">14</span><small>종</small></dd></div>
+        <div><dt>모든 모듈의 폭</dt><dd><span class="num" data-count="600">600</span><small>mm</small></dd></div>
+        <div><dt>시작한 동작</dt><dd><span class="num" data-count="4">4</span><small>가지</small></dd></div>
+        <div><dt>잇는 데 드는 공구와 접착제</dt><dd><span class="num" data-count="0">0</span><small>개</small></dd></div>
+      </dl>
+      <ul class="focus" id="useRow" aria-label="아이가 모듈을 쓰는 장면">
+        <li class="use"><img src="assets/img/use-01.png" width="379" height="308" alt="높은 녹색 아치 아래로 아기가 걸어서 빠져나오는 렌더" loading="lazy"><b>서서 지나기</b></li>
+        <li class="use"><img src="assets/img/use-02.png" width="379" height="308" alt="낮은 녹색 아치 아래를 아기가 기어서 지나는 렌더" loading="lazy"><b>기어 지나기</b></li>
+        <li class="use"><img src="assets/img/use-03.png" width="379" height="308" alt="파란 경사면에 아이가 등을 대고 누운 렌더" loading="lazy"><b>기대기</b></li>
+        <li class="use"><img src="assets/img/use-04.png" width="379" height="308" alt="노란 단 위에 아기가 엎드린 렌더" loading="lazy"><b>눕기</b></li>
+        <li class="use"><img src="assets/img/use-05.png" width="379" height="308" alt="테라코타색 단에 아이가 걸터앉은 렌더" loading="lazy"><b>앉기</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 브랜드 소개: 자료 조사로 본 자리 (gen-research.mjs로 만든 그래프. 출처는 이 페이지 맨 아래 '자료') -->
+  <section class="sec rs-sec" id="position" data-page="about" aria-labelledby="pos-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pos-h" class="page-title">부드러운 건 약하고, 튼튼한 건 딱딱합니다</h2>
+        <p>원목 가구는 혼자 서지만 부딪히면 아프고 소리가 울립니다. 폼 매트는 말랑하지만 혼자 서지 못하고 오래 쓰기 어렵습니다. PLAYCE는 30mm 펠트를 접어 세워 그 사이의 빈칸에 섭니다. 재료인 PET 펠트 판은 ISO 354 잔향실 시험에서 흡음률(NRC)이 12mm 0.45, 24mm 0.70입니다.</p>
+      </div>
+      <div class="rs-grid rs-two">
+        <div class="gcard rs-wide"><p class="kc-h">↑ 친환경 · 인테리어 감도 · 자립 구조</p><div class="kc kmap" role="img" aria-label="포지셔닝 맵. 가로축은 흡음·안전·초경량, 세로축은 친환경·인테리어 감도·자립 구조입니다. 원목·합판 가구는 왼쪽 위, 플라스틱 놀이기구는 왼쪽 아래, PU·EVA 폼 매트는 오른쪽 아래에 있고, 오른쪽 위 빈칸에 PLAYCE가 섭니다."><div class="km kc-y"><b>원목·합판 가구</b><span>자립 구조 · 충돌과 울림</span></div><div class="km km-on kc-o"><b>PLAYCE</b><span>흡음 · 안전 · 자립 구조</span><svg class="km-arch" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 36 H68 M15 36 V24 A21 21 0 0 1 57 24 V36"/></svg></div><div class="km kc-b"><b>플라스틱 놀이기구</b><span>충돌과 울림 · 단기 사용</span></div><div class="km kc-l"><b>PU·EVA 폼 매트</b><span>흡음 · 안전 · 단기 사용</span></div></div><p class="kc-xr">흡음 · 안전 · 초경량 →</p><p class="kc-src">자료: PLAYCE 팀 경쟁 분석</p></div>
+        <div class="gcard"><p class="kc-h">같은 부피의 무게 · kg/m³</p><div class="kc kc-bands" role="img" aria-label="같은 부피의 무게, kg/m³. EV30 엔지니어링 폼 30, PET 펠트 흡음 판 약 190~200, 너도밤나무 원목 710, PP 플라스틱 900. 펠트는 폼보다 단단하고 원목의 약 4분의 1 무게입니다."><div class="kb kc-l" style="--v:3.33%"><b>30</b><span>EV30 엔지니어링 폼</span></div><div class="kb kc-o" style="--v:21.67%"><b>190–200</b><span>PET 펠트 판 (PLAYCE 재료)</span></div><div class="kb kc-y" style="--v:78.89%"><b>710</b><span>너도밤나무 원목</span></div><div class="kb kc-b" style="--v:100%"><b>900</b><span>PP 플라스틱</span></div></div><p class="kc-src">자료: Autex Cube · Zotefoams EV30 · The Wood Database · Borealis</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rs-sec" id="price" data-page="about" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="price-h" class="page-title">값은 폼 소파와 수입 원목 사이에 둡니다</h2>
+        <p>한국의 폼 소파는 한 개 10만~19만 원, 수입 피클러 원목 클라이머는 한 세트 38만~50만 원입니다. PLAYCE 모듈은 한 개 32만~38만 원으로 계획하고 있어, 해외의 펠트 놀이 제품이나 어린이집용 비닐 폼 세트보다 낮습니다.</p>
+      </div>
+      <div class="rs-grid rs-one">
+        <div class="gcard"><p class="kc-h">한 개 · 한 세트 값 · 원</p><div class="kc kc-ranges" role="img" aria-label="한 개 또는 한 세트 값, 만 원. 한국 폼 소파 10.5~18.9, 한국 4cm 접이식 폼매트 19.9~33.9, PLAYCE 모듈 한 개 계획 가격 32~38, 수입 피클러 원목 클라이머 37.6~49.7, 해외 펠트 놀이 제품 62~102, 미국 어린이집 비닐 폼 세트 76~137. 달러 가격은 1달러 1,450원으로 환산했습니다."><div class="kr kc-l" style="--a:7.5%;--v:13.5%"><p><span>폼 소파 (한국)</span><b>10.5–18.9만</b></p><i></i></div><div class="kr kc-l" style="--a:14.21%;--v:24.21%"><p><span>접이식 폼매트 (한국, 4cm)</span><b>19.9–33.9만</b></p><i></i></div><div class="kr kc-o" style="--a:22.86%;--v:27.14%"><p><span><span class="kc-brand">PLAYCE</span> 모듈 한 개 (계획)</span><b>32–38만</b></p><i></i></div><div class="kr kc-y" style="--a:26.86%;--v:35.5%"><p><span>피클러 원목 클라이머 (수입)</span><b>37.6–49.7만</b></p><i></i></div><div class="kr kc-g" style="--a:44.29%;--v:72.86%"><p><span>펠트 놀이 제품 (해외)</span><b>62–102만</b></p><i></i></div><div class="kr kc-l" style="--a:54.29%;--v:97.86%"><p><span>어린이집 비닐 폼 세트 (미국)</span><b>76–137만</b></p><i></i></div><div class="kc-x" aria-hidden="true"><span style="--x:0%">0</span><span style="--x:35.71%">50만</span><span style="--x:71.43%">100만</span></div></div><p class="kc-src">자료: 각 공식 판매처 2026.12.9 · 1달러 1,450원</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rs-sec" id="why-now" data-page="about" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="why-h" class="page-title">아이는 줄었지만, 실내에서 놀 자리는 모자랍니다</h2>
+        <p>출생아는 10년 사이 42% 줄었지만 2024년부터 다시 늘어, 2026년 1~9월에는 1년 전보다 14.3% 많이 태어났습니다. 영유아 가구의 한 달 양육비는 111.6만 원으로 2021년보다 14만 원 늘었습니다. 영유아가 있는 집은 열에 여덟이 아파트에 살고, 신혼가구 한 사람이 쓰는 집 면적은 30.0㎡로 전체 평균 38.2㎡보다 좁습니다. 어린이집·유치원 교직원은 실외활동이 막힐 때 쓸 실내 공간이 모자라다는 답을 가장 많이 했습니다.</p>
+      </div>
+      <div class="rs-grid rs-three">
+        <div class="gcard"><p class="kc-h">출생아 수 · 2015–2025</p><div class="kc kcol kc-y" role="img" aria-label="출생아 수, 2015년부터 2025년. 43만 8,420명에서 25만 4,341명으로 42% 줄었습니다. 2023년 23만 28명이 가장 적었고 2024년부터 다시 늘어, 2026년 1~9월 출생아는 1년 전보다 14.3% 많습니다."><div class="kcol-top"><b>−42%</b><span>43.8만 → 25.4만 명</span></div><div class="kcol-bars"><i style="--h:100%" title="2015년 438,420명"></i><i style="--h:92.66%" title="2016년 406,243명"></i><i style="--h:81.6%" title="2017년 357,771명"></i><i style="--h:74.55%" title="2018년 326,822명"></i><i style="--h:69.04%" title="2019년 302,676명"></i><i style="--h:62.12%" title="2020년 272,337명"></i><i style="--h:59.43%" title="2021년 260,562명"></i><i style="--h:56.84%" title="2022년 249,186명"></i><i style="--h:52.47%" title="2023년 230,028명"></i><i class="on" style="--h:54.36%" title="2024년 238,317명"></i><i class="on" style="--h:58.01%" title="2025년 254,341명"></i><em class="kcol-tag" style="--y:58.01%">다시 늘어남</em></div><div class="kcol-x"><span>2015</span><span>2025</span></div></div><p class="kc-src">자료: 국가데이터처 인구동향</p></div>
+        <div class="gcard"><p class="kc-h">아파트에 사는 가구 · %</p><div class="kc kcirc kc-b" role="img" aria-label="아파트에 사는 비율. 전체 가구는 2025년 54.5%, 영유아가 있는 가구는 2024년 83.9%입니다."><div><b>83.9%</b><span>영유아 가구<br>2024</span></div><div class="t"><b>54.5%</b><span>전체 가구<br>2025</span></div></div><p class="kc-src">자료: 2024 전국보육실태조사 · 2025 인구주택총조사</p></div>
+        <div class="gcard"><p class="kc-h">어린이집·유치원 교직원 10명 중</p><div class="kc karch kc-g" role="img" aria-label="어린이집·유치원 교직원 1,233명 가운데 40.4%가 실외활동이 막힐 때 쓸 실내 대체공간이 모자라다고 답했습니다. 열 명 가운데 네 명꼴입니다."><div class="kcol-top"><b>40.4%</b><span>실외활동이 막힐 때 쓸 실내 공간이 모자랍니다</span></div><div class="karch-row"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="kc-src">자료: 육아정책연구소 2026, 교직원 1,233명 (보도 인용)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rs-sec" id="outdoor" data-page="about" aria-labelledby="out-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="out-h" class="page-title">더운 날이 늘어, 바깥놀이가 자주 막힙니다</h2>
+        <p>폭염일수는 평년 11.0일에서 2024년 30.1일, 2025년 29.7일로 늘었습니다. 어린이집·유치원의 65.7%가 폭염과 미세먼지로 한 해 6번 이상 실외활동을 제한했고, 하루 60분 이상 바깥에서 노는 곳은 16.0%입니다. 그사이 어린이집·유치원 놀이터는 2,396곳 줄었고, 돈을 내고 들어가는 실내 놀이시설은 786곳에서 1,874곳으로 늘었습니다.</p>
+      </div>
+      <div class="rs-grid rs-three">
+        <div class="gcard"><p class="kc-h">폭염일수 · 일</p><div class="kc kcol kcol-w kc-o" role="img" aria-label="폭염일수, 2015년부터 2025년. 평년(1991~2020년)은 11.0일인데 2024년 30.1일, 2025년 29.7일로 1973년 이후 두 번째, 세 번째로 많았습니다. 가장 많았던 해는 2018년 31.0일입니다."><div class="kcol-top"><b>29.7일</b><span>2025년 · 점선은 평년 11.0일</span></div><div class="kcol-bars"><i style="--h:30%" title="2015년 9.6일"></i><i style="--h:68.75%" title="2016년 22.0일"></i><i style="--h:42.19%" title="2017년 13.5일"></i><i style="--h:96.88%" title="2018년 31.0일"></i><i style="--h:40.94%" title="2019년 13.1일"></i><i style="--h:24.06%" title="2020년 7.7일"></i><i style="--h:36.88%" title="2021년 11.8일"></i><i style="--h:33.13%" title="2022년 10.6일"></i><i style="--h:44.38%" title="2023년 14.2일"></i><i class="on" style="--h:94.06%" title="2024년 30.1일"></i><i class="on" style="--h:92.81%" title="2025년 29.7일"></i><s class="kcol-avg" style="--y:34.38%"></s></div><div class="kcol-x"><span>2015</span><span>2025</span></div></div><p class="kc-src">자료: 기상청 · 평년 1991–2020</p></div>
+        <div class="gcard"><p class="kc-h">어린이집·유치원 · 교직원 1,233명 응답</p><div class="kc kc-bands" role="img" aria-label="어린이집·유치원 교직원 1,233명 응답. 65.7%의 기관이 폭염과 미세먼지로 한 해 6번 이상 실외활동을 제한했고, 하루 60분 이상 바깥에서 노는 기관은 16.0%입니다."><div class="kb kc-o" style="--v:65.7%"><b>65.7%</b><span>폭염·미세먼지로 실외활동을 한 해 6번 이상 제한한 기관</span></div><div class="kb kc-g" style="--v:16%"><b>16.0%</b><span>하루 60분 이상 바깥에서 노는 기관</span></div></div><p class="kc-src">자료: 육아정책연구소 2026 (고시위크 2026.11.12 보도)</p></div>
+        <div class="gcard"><p class="kc-h">유료 실내 놀이시설 · 곳</p><div class="kc kcol kcol-2 kc-l" role="img" aria-label="돈을 내고 들어가는 실내 놀이시설(키즈카페 등)은 2017년 786곳에서 2026년 4월 1,874곳으로 늘었습니다. 같은 기간 어린이집·유치원 놀이터는 2,396곳 줄었습니다."><div class="kcol-top"><b>×2.4</b><span>2017 → 2026</span></div><div class="kcol-bars"><i style="--h:41.94%" title="2017년 786곳"><em>786</em></i><i class="on" style="--h:100%" title="2026년 4월 1,874곳"><em>1,874</em></i></div><div class="kcol-x"><span>2017</span><span>2026</span></div><div class="kb kc-g" style="--v:100%"><b>−2,396</b><span>같은 기간 어린이집·유치원 놀이터</span></div></div><p class="kc-src">자료: 행정안전부 어린이놀이시설 현황</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rs-sec" id="buyers" data-page="about" aria-labelledby="buy-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="buy-h" class="page-title">기관에는 세트로, 가정에는 단품으로</h2>
+        <p>처음 놓일 곳은 아이들이 모여 노는 실내입니다. 기관에는 바닥 한쪽을 채우는 세트로, 공공 놀이공간에는 조달로, 집에는 한 개씩 들입니다.</p>
+      </div>
+      <div class="rs-buy">
+        <ul class="buyers">
+          <li class="buyer"><div class="b-top"><span class="b-tag"><i class="t-b2b"></i>B2B · 세트</span><svg class="b-pic" viewBox="0 0 134 26" width="134" height="26" role="img" aria-label="모듈 다섯 개 세트"><path d="M0 26 V11 A11 11 0 0 1 22 11 V26 Z" fill="#abd69e"/><path d="M28 26 V11 A11 11 0 0 1 50 11 V26 Z" fill="#9ab2d3"/><path d="M56 26 V11 A11 11 0 0 1 78 11 V26 Z" fill="#fcd948"/><path d="M84 26 V11 A11 11 0 0 1 106 11 V26 Z" fill="#ef743e"/><path d="M112 26 V11 A11 11 0 0 1 134 11 V26 Z" fill="#cdbcdb"/></svg></div><h3>어린이집 · 유치원 · 키즈카페</h3><p class="b-num"><b>25,039</b>곳 <span>어린이집</span></p><p class="b-sub">유치원 7,973곳 · 키즈카페 등 유료 놀이시설 1,874곳</p><p>스탠다드 5종 세트가 4.8 × 3.0m 바닥을 채웁니다. 라지 세트는 14종 전부입니다.</p></li>
+          <li class="buyer"><div class="b-top"><span class="b-tag"><i class="t-b2g"></i>B2G · 조달</span><svg class="b-pic" viewBox="0 0 134 26" width="134" height="26" role="img" aria-label="모듈 다섯 개 세트"><path d="M0 26 V11 A11 11 0 0 1 22 11 V26 Z" fill="#abd69e"/><path d="M28 26 V11 A11 11 0 0 1 50 11 V26 Z" fill="#9ab2d3"/><path d="M56 26 V11 A11 11 0 0 1 78 11 V26 Z" fill="#fcd948"/><path d="M84 26 V11 A11 11 0 0 1 106 11 V26 Z" fill="#ef743e"/><path d="M112 26 V11 A11 11 0 0 1 134 11 V26 Z" fill="#cdbcdb"/></svg></div><h3>공공 놀이공간 · 국공립 어린이집</h3><p class="b-num"><b>6,841</b>곳 <span>국공립 어린이집</span></p><p class="b-sub">서울형 키즈카페 운영 240곳 · 2030년 목표 404곳 (서울시의회 행정사무감사 보도)</p><p>새로 여는 국공립 어린이집은 기자재 구입비 1,000만 원, 기존 국공립·법인 어린이집은 장비비 200만 원을 받습니다. 벤처나라에서는 2,000만 원 이하를 바로 주문할 수 있습니다. 출시 18개월 차부터 벤처나라와 학교장터(S2B) 조달 등록을 준비합니다.</p></li>
+          <li class="buyer"><div class="b-top"><span class="b-tag"><i class="t-b2c"></i>B2C · 단품</span><svg class="b-pic" viewBox="0 0 22 26" width="22" height="26" role="img" aria-label="모듈 한 개"><path d="M0 26 V11 A11 11 0 0 1 22 11 V26 Z" fill="#ef743e"/></svg></div><h3>막내가 6세 이하인 집</h3><p class="b-num"><b>75.7</b>만 가구 <span>맞벌이</span></p><p class="b-sub">막내가 6세 이하인 부부 134만 가구 가운데 56.5%, 2015년에는 38.1%</p><p>한 개부터 들이고, 아이가 자라면 600mm 끝면끼리 이어 붙입니다.</p></li>
+          <li class="buyer"><div class="b-top"><span class="b-tag"><i class="t-b2g"></i>확장 · 초등 돌봄</span><svg class="b-pic" viewBox="0 0 78 26" width="78" height="26" role="img" aria-label="모듈 세 개"><path d="M0 26 V11 A11 11 0 0 1 22 11 V26 Z" fill="#abd69e"/><path d="M28 26 V11 A11 11 0 0 1 50 11 V26 Z" fill="#9ab2d3"/><path d="M56 26 V11 A11 11 0 0 1 78 11 V26 Z" fill="#fcd948"/></svg></div><h3>지역아동센터 · 다함께돌봄센터</h3><p class="b-num"><b>5,507</b>곳 <span>초등 돌봄</span></p><p class="b-sub">지역아동센터 4,195곳 · 다함께돌봄센터 1,312곳, 이용 아동 약 14.5만 명</p><p>어린이집을 마친 아이들이 방과 후에 머무는 곳입니다. 2025년 6월 기준입니다.</p></li>
+        </ul>
+        <div class="gcard"><p class="kc-h">영유아가 머무는 실내 놀이공간 · 곳</p><div class="kc kc-bands" role="img" aria-label="영유아가 머무는 실내 놀이공간 수. 어린이집 25,039곳, 유치원 7,973곳, 키즈카페 등 유료 놀이시설 1,874곳, 서울형 키즈카페 240곳."><div class="kb kc-y" style="--v:100%"><b>25,039</b><span>어린이집</span></div><div class="kb kc-g" style="--v:31.84%"><b>7,973</b><span>유치원</span></div><div class="kb kc-b" style="--v:7.48%"><b>1,874</b><span>키즈카페 등 유료 놀이시설</span></div><div class="kb kc-l" style="--v:0.96%"><b>240</b><span>서울형 키즈카페</span></div></div><p class="kc-src">자료: 사회보장정보원 · 교육부 · 서울시의회 (2026)</p></div>
+      </div>
+      <div class="btn-row rs-cta"><a class="btn btn-primary" href="#places">어린이집 예시 보기</a><a class="btn btn-line" href="#room">내 방 크기로 시작하기</a></div>
+      <div class="rs-src">
+        <p class="rs-src-h">자료</p>
+        <ul>
+          <li>출생아: 국가데이터처 인구동향(2025년 확정, 2026년 9월). 양육비: 교육부 2024 보육실태조사(보육료·양육수당 등을 받는 2,494가구).</li>
+          <li>아파트 비율: 전체 가구는 국가데이터처 2025 인구주택총조사, 영유아 가구는 교육부·육아정책연구소 2024 전국보육실태조사. 1인당 주거면적: 국토교통부 2025년도 주거실태조사.</li>
+          <li>실외활동 제한(65.7%), 하루 60분 바깥놀이(16.0%), 실내 대체공간(40.4%): 육아정책연구소 2026 기본과제, 어린이집·유치원 교직원 1,233명 응답(고시위크 2026년 11월 12일, 베이비뉴스 보도 인용). 65.7%는 폭염·미세먼지로 실외활동을 한 해 6번 이상 제한한 기관의 비율입니다. 폭염일수: 기상청 「2024년 여름철 기후특성」(2015~2023년)과 2026년 1월 6일 보도자료(2024~2025년, 평년은 1991~2020년).</li>
+          <li>놀이시설: 행정안전부 어린이놀이시설 현황(2017년, 2026년 4월), 아시아경제 2026년 5월 보도 인용.</li>
+          <li>기관 수: 어린이집·국공립 어린이집 2026년 10월(한국사회보장정보원), 유치원 2026년 4월(교육부 교육기본통계), 서울형 키즈카페 2026년 9월 운영 수와 2030년 목표(서울시의회 행정사무감사, 베이비뉴스 2026년 11월 6일 보도). 초등 돌봄: 보건복지부 2025년 8월 보도자료(2025년 6월 기준).</li>
+          <li>기자재 구입비·장비비: 교육부 2026년도 보육사업안내. 벤처나라 바로주문 한도: 조달청. 맞벌이 가구: 국가데이터처 2025년 하반기 지역별고용조사.</li>
+          <li>밀도: PET 펠트는 Autex Cube 사양서(192~200 kg/m³, 약 190–200으로 표기), EV30은 Zotefoams 엔지니어링 폼 사양서, The Wood Database(너도밤나무), Borealis(PP).</li>
+          <li>흡음률: Autex Cube 사양서(2026), ISO 354 잔향실 시험, PET 펠트 평판 값입니다.</li>
+          <li>가격: 각 공식 판매처의 2026년 12월 9일 가격(알집매트, 크림하우스, 꿈비, Babipur, Piccalio, Superspace, Arturel, WESCO). 달러 가격은 1달러 1,450원으로 환산했습니다. PLAYCE 가격은 팀 사업 계획의 계획 가격입니다.</li>
+          <li>포지셔닝 맵과 세트 구성, 조달 계획: PLAYCE 팀 경쟁 분석과 사업 계획.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="modules" data-page="modules" aria-labelledby="modules-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="modules-h" class="page-title">몸의 동작에서 시작한 12가지 모양</h2>
+        <p>길이는 1800mm(3칸) 또는 2400mm(4칸)입니다. 숨기는 높이 530·715·900mm 가운데 아이 키에 맞춰 고릅니다.</p>
+      </div>
+      <div class="ctabs" id="catTabs" role="tablist" aria-label="동작으로 거르기"></div>
+      <div class="cat-grid" id="catalog" role="tabpanel" aria-labelledby="modules-h"></div>
+    </div>
+  </section>
+
+  <section class="sec sys-sec" id="system" data-page="system" aria-labelledby="system-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="system-h" class="page-title">600 그리드 위에서, 나비키 하나로 잇습니다</h2>
+      </div>
+      <div class="sticky" id="sticky">
+        <ol class="sticky-steps">
+          <li data-step="0" class="on"><span class="n">1</span><h3>칸에 맞춰 놓기</h3><p>모든 모듈은 600mm 칸의 세 배나 네 배 길이라, 바닥 어디에 놓아도 칸이 맞습니다.</p></li>
+          <li data-step="1"><span class="n">2</span><h3>나비키 끼우기</h3><p>끝면 가운데와 옆면 양 끝 300mm 지점에 나비 모양 홈이 있습니다. 마주 본 두 홈에 142 × 170mm 나비키를 끼웁니다.</p></li>
+          <li data-step="2"><span class="n">3</span><h3>다시 풀어 잇기</h3><p>공구도 접착제도 쓰지 않습니다. 아이가 자라거나 공간이 바뀌면 풀어서 새로 잇습니다.</p></li>
+        </ol>
+        <div class="sticky-card" id="stickyCard" data-on="0">
+          <div class="sticky-panel" data-panel="0"><div class="fig" id="gridFig"></div></div>
+          <div class="sticky-panel" data-panel="1"><img src="assets/img/joint.webp" alt="두 모듈 사이 홈 위로 나비키를 들어 올린 분해 렌더" width="1600" height="900" loading="lazy"></div>
+          <div class="sticky-panel" data-panel="2"><img src="assets/img/hero-still.webp" alt="모듈 14종을 풀어 한 줄로 늘어놓은 렌더" width="2560" height="1054" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec room-sec" id="room" data-page="room" aria-labelledby="room-h">
+    <div class="wrap room">
+      <div class="room-copy">
+        <h2 id="room-h" class="page-title">줄자로 우리 방을 재 보세요</h2>
+        <p class="lead">가로와 세로, 두 치수면 됩니다. 넣은 크기대로 플래너의 평면과 3D 방이 바뀝니다.</p>
+        <ol class="measure">
+          <li><b>바닥에 붙여서 재기</b><span>모듈은 바닥에 놓입니다. 걸레받이와 걸레받이 사이를 바닥 높이에서 잽니다.</span></li>
+          <li><b>가로와 세로를 한 번씩</b><span>문이 있는 벽을 가로로 정해 두면, 플래너에서 문 자리를 놓기 쉽습니다.</span></li>
+          <li><b>cm로 넣기</b><span>1cm 단위까지 넣을 수 있어요. 600mm 칸에 모자라는 벽 쪽 여유는 회색 띠로 보입니다.</span></li>
+        </ol>
+      </div>
+      <form class="mcard" id="roomForm" novalidate>
+        <div class="beam" aria-hidden="true"></div>
+        <div class="mfield">
+          <div class="mrow"><label for="mW">가로</label>
+            <div class="stepper"><button type="button" data-for="mW" data-d="-1" aria-label="가로 1cm 줄이기"><svg><use href="#i-minus"/></svg></button><input id="mW" type="number" inputmode="numeric" min="180" max="1500" step="1" value="320" aria-describedby="mHint"><span class="unit">cm</span><button type="button" data-for="mW" data-d="1" aria-label="가로 1cm 늘리기"><svg><use href="#i-plus"/></svg></button></div>
+          </div>
+          <div class="tape" data-for="mW" role="slider" tabindex="0" aria-label="가로 줄자, 끌어서 맞추기" aria-valuemin="180" aria-valuemax="1500" aria-valuenow="320" aria-valuetext="320cm"><div class="tape-strip" aria-hidden="true"></div><i class="tape-mark"></i></div>
+        </div>
+        <div class="mfield">
+          <div class="mrow"><label for="mD">세로</label>
+            <div class="stepper"><button type="button" data-for="mD" data-d="-1" aria-label="세로 1cm 줄이기"><svg><use href="#i-minus"/></svg></button><input id="mD" type="number" inputmode="numeric" min="180" max="1500" step="1" value="330" aria-describedby="mHint"><span class="unit">cm</span><button type="button" data-for="mD" data-d="1" aria-label="세로 1cm 늘리기"><svg><use href="#i-plus"/></svg></button></div>
+          </div>
+          <div class="tape" data-for="mD" role="slider" tabindex="0" aria-label="세로 줄자, 끌어서 맞추기" aria-valuemin="180" aria-valuemax="1500" aria-valuenow="330" aria-valuetext="330cm"><div class="tape-strip" aria-hidden="true"></div><i class="tape-mark"></i></div>
+        </div>
+        <div class="mprev"><svg id="roomPrev" role="img" aria-label="입력한 방 크기의 평면 미리보기"></svg></div>
+        <p class="mhint" id="mHint" aria-live="polite"></p>
+        <button class="btn btn-primary wide" type="submit">이 크기로 플래너 열기</button>
+        <div class="mpresets"><span>치수를 모르면 평균 크기로</span><div class="chips" id="roomPresets"></div></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="planner-sec" id="planner" data-page="planner" aria-labelledby="planner-h">
+    <div class="wrap">
+    <div class="cfg" id="app">
+      <div class="cfg-top">
+        <h2 id="planner-h">방에 놓아 보기</h2>
+        <div class="space-bar" id="spaceBar"></div>
+      </div>
+
+      <aside class="cfg-rail" aria-label="놓을 것 고르기">
+        <div class="seg rail-tabs" role="tablist" aria-label="놓을 것">
+          <button role="tab" class="tab" data-tab="mods" aria-selected="true">모듈</button>
+          <button role="tab" class="tab" data-tab="furn" aria-selected="false">침대·문</button>
+          <button role="tab" class="tab" data-tab="combo" aria-selected="false">조합</button>
+        </div>
+        <div class="tab-body" data-body="mods">
+          <div class="opt-row"><span class="opt-label">새 모듈 색</span><span class="swatches" id="curColors"></span></div>
+          <div class="palette" id="palette"></div>
+        </div>
+        <div class="tab-body" data-body="furn" hidden>
+          <p class="note">방에는 침대와 문만 둡니다. 우리 방의 침대 자리와 문이 열리는 자리를 놓으면, 모듈이 들어갈 바닥이 보입니다.</p>
+          <div class="furn-list" id="furnList"></div>
+          <button class="btn btn-quiet btn-sm" id="clearFurn">침대·문 치우기</button>
+        </div>
+        <div class="tab-body" data-body="combo" hidden>
+          <p class="note">대표 조합입니다. 누르면 방 가운데에 놓이고, 가구는 그대로 남아요.</p>
+          <div id="comboList" class="combo-list"></div>
+          <button class="btn btn-quiet btn-sm" id="clearMods">모듈 모두 치우기</button>
+        </div>
+      </aside>
+
+      <div class="cfg-plan">
+        <div class="plan-head"><b>평면</b><span id="planInfo"></span>
+          <div class="dims" role="group" aria-label="방 치수 직접 입력">
+            <label><span>가로</span><input type="number" id="roomW" min="180" max="1500" step="1" inputmode="numeric"><em>cm</em></label>
+            <label><span>세로</span><input type="number" id="roomD" min="180" max="1500" step="1" inputmode="numeric"><em>cm</em></label>
+          </div>
+        </div>
+        <div class="plan-box" id="planBox">
+          <svg id="planSvg" tabindex="0" role="application" aria-label="방 평면 600mm 그리드. 놓인 것을 눌러 고르고 끌어서 옮깁니다. 화살표로 옮기고 R로 돌리고 Delete로 뺍니다." aria-describedby="planHelp"></svg>
+        </div>
+        <p class="help" id="planHelp">모듈을 누르면 벽 쪽 빈 자리에 놓이고, 평면으로 끌어 오면 그 칸에 놓입니다. 놓인 것은 끌어 옮기고, 한 번 더 누르면 90° 돕니다. 오른쪽 클릭이나 Delete로 뺍니다.</p>
+      </div>
+
+      <div class="stage" id="stage" data-product="playce-room">
+        <div class="viewport" id="viewport"></div>
+        <div class="hud hud-tl seg" role="group" aria-label="보기 방식">
+          <button data-view="iso" aria-pressed="true">아이소</button>
+          <button data-view="kid" aria-pressed="false">아이 눈높이</button>
+        </div>
+        <div class="hud hud-tr">
+          <button class="tog" data-tog="grid" aria-pressed="true">그리드</button>
+          <button class="tog" data-tog="keys" aria-pressed="true">나비키</button>
+          <button class="tog" data-tog="xray" aria-pressed="false">속 구조</button>
+          <button class="tog" data-tog="people" aria-pressed="false" title="성인과 아이 피규어를 함께 놓아 크기를 비교합니다">사람</button>
+          <button class="icon" id="fullBtn" aria-label="크게 보기" title="크게 보기"><svg><use href="#i-full"/></svg></button>
+        </div>
+        <div class="hud hud-br">
+          <button class="icon" id="undoBtn" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+          <button class="icon" id="redoBtn" aria-label="다시 하기" title="다시 하기"><svg><use href="#i-redo"/></svg></button>
+          <button class="icon" id="shotBtn" aria-label="이미지로 보기" title="이미지로 보기"><svg><use href="#i-img"/></svg></button>
+        </div>
+        <div class="selcard" id="selCard" hidden></div>
+        <div class="empty" id="emptyHint" hidden>왼쪽에서 모듈을 누르거나 평면으로 끌어 오세요. <b>조합</b> 탭에서 대표 배치를 불러올 수도 있어요.</div>
+        <div class="loading" id="loading"><div class="bar"><i id="loadBar"></i></div><span id="loadTxt">모델 불러오는 중</span></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+
+      <div class="cfg-foot">
+        <div class="stats" id="stats" aria-live="polite"></div>
+        <p class="room-info" id="roomInfo"></p>
+        <div class="foot-acts">
+          <button class="btn btn-line" id="openImport">코드 불러오기</button>
+          <button class="btn btn-line" id="copyCode">배치 코드 복사</button>
+          <button class="btn btn-primary" id="openBom">구성표 보기</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec" id="places" data-page="places" aria-labelledby="places-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="places-h" class="page-title">아파트 아이방부터 어린이집까지</h2>
+        <p>아이방 크기는 아파트 평형별 큰 자녀방 평균 치수(한국주거학회 2008년 조사, 40평대는 한 단계 넓힌 예시), 보육실은 영유아 1인당 2.64㎡ 기준으로 잡았습니다.</p>
+      </div>
+      <div class="places" id="places-body">
+        <div class="place-list" id="placeList" role="group" aria-label="공간 예시 고르기"></div>
+        <div class="place-view" id="placeView" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq-sec" id="faq" data-page="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div class="faq-head">
+        <h2 id="faq-h" class="page-title">자주 묻는 질문</h2>
+        <p>배치와 치수, 소리, 기관 납품에 대해 자주 받는 질문입니다.</p>
+      </div>
+      <div class="acc">
+        <details name="faq" open><summary>방 크기가 60cm로 나누어떨어지지 않으면요?<svg><use href="#i-chev"/></svg></summary><div class="acc-b"><p>플래너는 바닥을 600mm 칸으로 나누고, 한 칸이 안 되는 벽 쪽 여유를 회색 띠로 보여 줍니다. 모듈은 칸 위에 놓이니, 남는 띠는 통로나 수납 자리로 쓰면 됩니다.</p></div></details>
+        <details name="faq"><summary>모듈끼리는 어떻게 고정하나요?<svg><use href="#i-chev"/></svg></summary><div class="acc-b"><p>끝면 가운데와 옆면 양 끝 300mm 지점의 나비 모양 홈에 142 × 170mm 나비키를 끼웁니다. 공구와 접착제는 쓰지 않아 다시 풀 수 있습니다.</p></div></details>
+        <details name="faq"><summary>숨기는 어떤 높이를 골라야 하나요?<svg><use href="#i-chev"/></svg></summary><div class="acc-b"><p>숨기는 높이 530, 715, 900mm 세 크기가 있습니다. 아이 키에 맞춰 고르고, 플래너의 모듈 목록과 놓인 모듈 카드에서 언제든 바꿀 수 있습니다.</p></div></details>
+        <details name="faq"><summary>배치 코드와 구성표는 무엇인가요?<svg><use href="#i-chev"/></svg></summary><div class="acc-b"><p>배치 코드는 지금 배치를 글자 한 줄로 바꾼 것으로, 다른 기기에서 ‘코드 불러오기’에 붙이면 같은 배치가 열립니다. 구성표는 놓인 모듈을 색과 개수로 정리한 표이고, 견적 문의에 그대로 붙여 넣을 수 있습니다.</p></div></details>
+        <details name="faq"><summary>보육실이 덜 시끄러워지나요?<svg><use href="#i-chev"/></svg></summary><div class="acc-b"><p>해외 연구에서 보육실 소음은 평균 67~76dB(A)로 잰 경우가 많습니다. 벽과 천장에 흡음재를 더한 스웨덴·슬로베니아·일본의 연구에서는 잔향이 20~50%, 소리가 2~6dB 줄었습니다. PLAYCE의 재료인 PET 펠트 판은 ISO 354 잔향실 시험에서 흡음률(NRC)이 12mm 0.45, 24mm 0.70입니다.</p></div></details>
+        <details name="faq"><summary>어린이집에 두려면 방염 처리가 필요한가요?<svg><use href="#i-chev"/></svg></summary><div class="acc-b"><p>소방시설법 시행령은 옷장, 식탁, 식탁용 의자, 사무용 책상 같은 가구류를 방염 의무 대상에서 뺍니다. 방염 성능이 있어야 하는 것은 두께 2mm 이상의 섬유나 흡음재를 벽이나 천장에 붙일 때이고, PLAYCE 모듈은 벽에 붙이지 않고 바닥에 따로 세웁니다.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <nav class="next-sec" id="nextSec" aria-label="다음 페이지">
+    <div class="wrap"><a class="next-link" id="nextLink" href="#modules"><span class="nx-k">다음 페이지</span><span class="nx-t" id="nextT">모듈</span><span class="nx-d" id="nextD"></span><span class="nx-i" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></a></div>
+  </nav>
+</main>
+
+<footer class="foot" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="dots" aria-hidden="true"></div>
+      <h2 id="close-h">우리 방에 맞는 조합, <br>지금 놓아 보세요</h2>
+      <p>줄자로 잰 치수만 있으면 됩니다.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="#room">내 방 크기로 시작하기</a><a class="btn btn-line" href="#places">공간 예시 보기</a></div>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-brand"><img src="assets/img/playce-logo.webp" alt="PLAYCE" width="2000" height="515" loading="lazy"><p>PET 펠트로 만든 600mm 그리드 놀이 모듈</p></div>
+      <nav class="foot-col" aria-label="제품"><b>제품</b><a href="#modules">모듈</a><a href="#system">잇는 방법</a><a href="#places">공간 예시</a></nav>
+      <nav class="foot-col" aria-label="배치"><b>배치</b><a href="#room">방 크기 재기</a><a href="#planner">플래너</a><a href="#faq">자주 묻는 질문</a></nav>
+      <nav class="foot-col" aria-label="브랜드"><b>브랜드</b><a href="#about">브랜드 소개</a></nav>
+    </div>
+    <p class="legal">모듈 치수는 설계 모델 기준이며 생산 과정에서 달라질 수 있습니다. 사용 장면 이미지는 디자인 시안 렌더입니다.</p>
+    <img class="foot-mark" src="assets/img/playce-logo.webp" alt="" width="2000" height="515" loading="lazy">
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlg-in" id="dlgForm">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <div class="btn-row end" id="dlgBtns"></div>
+  </form>
+</dialog>
+
+<script>
+/* 페이지 손맛 (3D와 무관한 것만): Number Ticker(Magic UI), Sticky Scroll Reveal(Aceternity), Magic Card 스포트라이트 */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 숫자: 화면에 들어오면 0에서 값까지 감속하며 올라간다
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    nums.forEach(function (el) { el.textContent = '0'; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        var el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
+        (function step(t) { var p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4); el.textContent = String(Math.round(to * k)); if (p < 1) requestAnimationFrame(step); })(t0);
+      });
+    }, { threshold: .6 });
+    nums.forEach(function (el) { io.observe(el); });
+  }
+  // 잇는 방법: 화면 가운데(좁은 화면은 카드 아래 칸의 가운데)에 가장 가까운 단계가 켜지고, 붙어 있는 오른쪽 카드가 그 그림으로 바뀐다
+  var steps = [].slice.call(document.querySelectorAll('.sticky-steps > li')), card = document.getElementById('stickyCard');
+  function pick() {
+    // 좁은 화면에서는 카드가 위에 붙어 있으니, 카드 아래 남은 칸의 가운데를 잰다
+    var top = matchMedia('(max-width: 1023px)').matches && card ? Math.max(0, card.getBoundingClientRect().bottom) : 0;
+    var mid = (top + innerHeight) * .5, best = 0, bd = 1e9;
+    steps.forEach(function (li, i) { var r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    steps.forEach(function (li, i) { li.classList.toggle('on', i === best); });
+    if (card && card.dataset.on !== String(best)) card.dataset.on = String(best);
+  }
+  var tick = false;
+  addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; pick(); }); }, { passive: true });
+  addEventListener('resize', pick); pick();
+  // ---- 페이지 전환 (Apple 메뉴처럼): 메뉴의 각 항목은 페이지 하나다 ----
+  // 주소 끝 #이름이 바뀌면 그 페이지의 섹션만 보이고(<html data-route>, CSS가 나머지를 숨긴다) 맨 위에서 시작한다.
+  // 뒤로 가기는 이전 페이지로. 한 문서 안에서 바꾸므로 3D 플래너의 배치와 줄자로 넣은 치수가 페이지를 옮겨도 그대로 이어진다.
+  var de = document.documentElement;
+  var PAGES = {
+    home: ['PLAYCE 플레이스 · 펠트 놀이 모듈', 'hero-h'], about: ['브랜드 소개', 'about-h'], modules: ['모듈', 'modules-h'], system: ['잇는 방법', 'system-h'],
+    room: ['방 크기 재기', 'room-h'], planner: ['플래너', 'planner-h'], places: ['공간 예시', 'places-h'], faq: ['자주 묻는 질문', 'faq-h']
+  };
+  var ORDER = ['about', 'modules', 'system', 'room', 'planner', 'places', 'faq'];
+  var navLinks = [].slice.call(document.querySelectorAll('#nav .links a, #menu a'));
+  var nextLink = document.getElementById('nextLink'), nextT = document.getElementById('nextT'), nextD = document.getElementById('nextD');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function pageOf(h) { h = (h || '').replace(/^#/, ''); return h === '' || h === 'top' ? 'home' : PAGES[h] ? h : null; }
+  function cur() { return de.getAttribute('data-route') || 'home'; }
+  function render(v, focus) {
+    de.setAttribute('data-route', v);
+    document.title = v === 'home' ? PAGES.home[0] : PAGES[v][0] + ' · PLAYCE';
+    navLinks.forEach(function (a) { if (pageOf(a.getAttribute('href')) === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var nx = ORDER[ORDER.indexOf(v) + 1];
+    if (nx) {
+      // 다음 페이지의 제목을 한 줄 설명으로 (제목이 페이지 이름과 같으면 그 아래 문장)
+      var nh = document.getElementById(PAGES[nx][1]), nd = nh.textContent;
+      if (nd === PAGES[nx][0] && nh.nextElementSibling) nd = nh.nextElementSibling.textContent;
+      nextLink.setAttribute('href', '#' + nx); nextT.textContent = PAGES[nx][0]; nextD.textContent = nd;
+    }
+    scrollTo(0, 0); pick();
+    // 새 페이지 제목으로 초점을 옮겨, 화면 읽기 프로그램에도 페이지가 바뀐 것을 알린다
+    if (focus) { var h = document.getElementById(PAGES[v][1]); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    dispatchEvent(new CustomEvent('playce:view', { detail: v }));
+  }
+  var vt = null;
+  function vtDone() { vt = null; }
+  function go() {
+    var v = pageOf(location.hash); if (!v) return;
+    closeMenu(true);   // 페이지가 바뀔 때는 판을 바로 걷는다
+    if (v === cur() && !vt) { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    // 바꾸는 순간의 주소를 읽는다: 전환이 겹쳐 순서가 뒤바뀌어도 마지막에 고른 페이지가 남는다
+    var run = function () { var now = pageOf(location.hash) || v; if (now !== cur()) render(now, true); };
+    // 페이지가 바뀌는 순간: 메뉴는 그대로 두고 아래 내용만 겹쳐 바뀐다 (View Transitions, 지원하는 브라우저에서).
+    // 전환이 도는 중에 또 누르면 기다리지 않고 바로 바꾼다
+    if (document.startViewTransition && !reduce && !vt) {
+      vt = document.startViewTransition(run);
+      vt.finished.then(vtDone, vtDone); vt.ready.catch(vtDone); vt.updateCallbackDone.catch(vtDone);
+    } else run();
+  }
+  addEventListener('hashchange', go);
+  // 지금 보고 있는 페이지의 링크를 다시 누르면 맨 위로
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    if (a.id === 'skip') { e.preventDefault(); var h = document.getElementById(PAGES[cur()][1]); h.setAttribute('tabindex', '-1'); h.focus(); return; }
+    if (pageOf(a.getAttribute('href')) === cur() && location.hash === a.getAttribute('href')) { e.preventDefault(); go(); }
+  });
+  // 좁은 화면의 메뉴: 메뉴 줄 아래로 펼쳐지는 판
+  var menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn'), menuT = 0;
+  function openMenu() {
+    clearTimeout(menuT); menu.hidden = false; de.classList.add('menu-on');
+    menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.setAttribute('aria-label', '메뉴 닫기');
+    requestAnimationFrame(function () { menu.classList.add('open'); });
+  }
+  function closeMenu(now) {
+    if (menu.hidden) return;
+    menu.classList.remove('open'); de.classList.remove('menu-on');
+    menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', '메뉴 열기');
+    clearTimeout(menuT);
+    if (now) menu.hidden = true; else menuT = setTimeout(function () { menu.hidden = true; }, reduce ? 0 : 260);
+  }
+  menuBtn.addEventListener('click', function () { if (menu.hidden || !menu.classList.contains('open')) openMenu(); else closeMenu(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); menuBtn.focus(); } });
+  matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) closeMenu(); });
+  render(pageOf(location.hash) || 'home', false);
+
+  // 카드 스포트라이트: 포인터 자리를 넘겨 테두리와 바탕에 빛이 따라온다
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.spot'); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+})();
+</script>
+<!-- app:start (tools/build.mjs가 js/data.js + js/app.js로 채움) -->
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+/* ---- js/data.js ---- */
+// 모든 치수는 라이노 모델(20261201.3dm) 기준, 단위 mm. 부피(vol)는 펠트 쉘 솔리드 부피(L).
+const CELL = 0.6; // 그리드 한 칸 = 600mm (m 단위)
+
+const COLORS = [
+  { id: 'sage', name: '세이지', hex: '#97a87b' },
+  { id: 'forest', name: '포레스트', hex: '#668a5b' },
+  { id: 'blue', name: '블루', hex: '#5a7494' },
+  { id: 'mustard', name: '머스타드', hex: '#d0ac6f' },
+  { id: 'terra', name: '테라코타', hex: '#ab6b57' },
+  { id: 'oat', name: '오트밀', hex: '#ddd6c8' },
+  { id: 'charcoal', name: '차콜', hex: '#525452' },
+];
+
+const GROUPS = [
+  { id: 'all', name: '전체' },
+  { id: 'pass', name: '지나가기' },
+  { id: 'rest', name: '기대고 눕고 앉기' },
+  { id: 'climb', name: '넘고 오르기' },
+  { id: 'hide', name: '감싸고 숨기' },
+];
+
+// family가 같은 모듈은 한 모양의 크기 차이: 목록에는 하나로 두고 안에서 크기(S·M·L)를 고른다.
+const MODULES = [
+  { id: 'm01', no: 1, name: '서서 지나기', group: 'pass', L: 1800, W: 600, H: 900, ribs: 0, vol: 56.9, color: 'sage',
+    desc: '허리를 펴고 걸어서 빠져나가는 높은 아치.' },
+  { id: 'm02', no: 2, name: '기어 지나기', group: 'pass', L: 1800, W: 600, H: 530, ribs: 0, vol: 44.5, color: 'forest',
+    desc: '무릎으로 기어서 통과하는 낮은 아치.' },
+  { id: 'm03', no: 3, name: '기대기', group: 'rest', L: 2400, W: 600, H: 561, ribs: 4, vol: 65.9, color: 'blue',
+    desc: '완만한 언덕에 등을 기대고 쉬는 자리.' },
+  { id: 'm04', no: 4, name: '눕기', group: 'rest', L: 2400, W: 600, H: 200, ribs: 4, vol: 54.9, color: 'mustard',
+    desc: '낮고 넓은 단 위에 엎드리거나 눕는 자리.' },
+  { id: 'm05', no: 5, name: '앉기', group: 'rest', L: 2400, W: 600, H: 400, ribs: 4, vol: 71.6, color: 'terra',
+    desc: '높이 400의 단에 걸터앉는 자리.' },
+  { id: 'm06', no: 6, name: '넘어가기', group: 'climb', L: 2400, W: 600, H: 388, ribs: 4, vol: 58.6, color: 'blue',
+    desc: '걸어서 넘어가는 낮은 둔덕.' },
+  { id: 'm07', no: 7, name: '오르내리기', group: 'climb', L: 2400, W: 600, H: 285, ribs: 4, vol: 55.4, color: 'mustard',
+    desc: '한 단씩 오르고 내려오는 계단.' },
+  { id: 'm08', no: 8, name: '타고 넘기', group: 'climb', L: 1800, W: 600, H: 400, ribs: 2, vol: 46.7, color: 'terra',
+    desc: '둥근 볼트를 올라타서 넘어가기.' },
+  { id: 'm09', no: 9, name: '감싸기', group: 'hide', L: 2400, W: 600, H: 400, ribs: 4, vol: 68.1, color: 'sage',
+    desc: '솟은 양쪽 사이에 몸을 쏙 맞추는 자리.' },
+  { id: 'm10', no: 10, name: '숨기 L', family: '숨기', size: 'L', group: 'hide', L: 1800, W: 600, H: 900, ribs: 0, vol: 66.7, color: 'forest',
+    desc: '서서 들어가 숨는 가장 큰 굴.' },
+  { id: 'm11', no: 11, name: '숨기 M', family: '숨기', size: 'M', group: 'hide', L: 1800, W: 600, H: 715, ribs: 0, vol: 58.3, color: 'terra',
+    desc: '쪼그려 들어가는 중간 크기 굴.' },
+  { id: 'm12', no: 12, name: '숨기 S', family: '숨기', size: 'S', group: 'hide', L: 1800, W: 600, H: 530, ribs: 0, vol: 49.5, color: 'sage',
+    desc: '기어서 들어가는 작은 굴.' },
+  { id: 'm13', no: 13, name: '기대앉기', group: 'rest', L: 1800, W: 600, H: 600, ribs: 2, vol: 54.8, color: 'mustard',
+    desc: '등받이에 기대어 앉는 의자.' },
+  { id: 'm14', no: 14, name: '붙잡고 오르기', group: 'climb', L: 2400, W: 600, H: 561, ribs: 4, vol: 74.2, color: 'blue',
+    desc: '손잡이 홈을 붙잡고 경사를 오르기.' },
+];
+
+// 나비키: 142 × 170 × 30 mm
+const KEY = { L: 142, W: 170, H: 30 };
+
+// 방에 두는 것은 침대 하나와 문 열림 반경뿐 (다른 가구는 넣지 않는다), mm
+const FURNITURE = [
+  { id: 'bed', name: '침대 (싱글)', w: 1000, d: 2000, h: 450 },
+  { id: 'door', name: '문 열림 반경', w: 900, d: 900, h: 0 },
+];
+// 사람 스케일 피규어: 성인과 아이를 함께 둔다 (어깨너비 × 몸 두께 × 키)
+const KID = { id: 'kid', name: '아이 (약 105cm)', w: 300, d: 200, h: 1050 };
+const ADULT = { id: 'adult', name: '성인 (약 170cm)', w: 460, d: 260, h: 1700 };
+
+/* 공간 치수 근거
+   - 아파트 자녀방: 한국주거학회논문집 19(6), 2008, 윤재신 외 「아파트 전형적 평면의 실 크기와 치수 특성」,
+     2000~2007년 수도권 아파트 120개 평면의 방1(큰 자녀방) 평균. 표 4 B그룹(전용 60~65㎡, 20평대): 폭 2,600~2,900 × 깊이 2,960~2,990.
+     표 3 A그룹(전용 85㎡, 30평대): 폭 3,220 × 깊이 3,200~3,300. 40평대는 조사 밖이라 30평대보다 한 단계(약 300mm) 넓힌 예시.
+   - 어린이집 보육실: 영유아보육법 시행규칙 별표 1, 영유아 1인당 2.64㎡ 이상. 반 정원은 별표 2 교사 1인당 만 2세 7명, 만 3세 15명. */
+const ROOMS = [
+  { id: 'apt20', name: '20평대 아이방', group: 'home', w: 2.8, d: 3.0, note: '전용 59㎡ 아파트 큰 자녀방 평균' },
+  { id: 'apt30', name: '30평대 아이방', group: 'home', w: 3.2, d: 3.3, note: '전용 84㎡ 아파트 큰 자녀방 평균' },
+  { id: 'apt40', name: '40평대 아이방', group: 'home', w: 3.5, d: 3.6, note: '전용 114㎡ 아파트 자녀방 예시' },
+  { id: 'dcInfant', name: '어린이집 영아반', group: 'daycare', w: 3.6, d: 5.4, note: '만 2세 7명 × 2.64㎡ = 18.5㎡ 이상' },
+  { id: 'dcKids', name: '어린이집 유아반', group: 'daycare', w: 6.0, d: 6.6, note: '만 3세 15명 × 2.64㎡ = 39.6㎡ 이상' },
+];
+
+// 대표 조합 TYPE 3가지 (칸 단위, r: 0=가로 1=세로)
+const COMBOS = [
+  { id: 'void', name: '공간 비우기', desc: '가장자리를 따라 둘러 가운데를 놀이 마당으로 비웁니다.', w: 5, d: 4, items: [
+    { m: 'm08', gx: 0, gz: 0, r: 1, c: 'blue' },
+    { m: 'm05', gx: 1, gz: 0, r: 0, c: 'terra' },
+    { m: 'm01', gx: 4, gz: 1, r: 1, c: 'sage' },
+    { m: 'm04', gx: 0, gz: 3, r: 0, c: 'mustard' },
+  ] },
+  { id: 'line', name: '한 줄로 이어붙이기', desc: '한 줄로 이어 지나고, 앉고, 숨는 동선을 만듭니다.', w: 7, d: 4, items: [
+    { m: 'm02', gx: 0, gz: 0, r: 1, c: 'terra' },
+    { m: 'm13', gx: 0, gz: 3, r: 0, c: 'mustard' },
+    { m: 'm11', gx: 3, gz: 1, r: 1, c: 'forest' },
+    { m: 'm08', gx: 4, gz: 1, r: 0, c: 'blue' },
+  ] },
+  { id: 'fill', name: '공간 채우기', desc: '빈틈없이 맞물려 하나의 큰 놀이 지형을 만듭니다.', w: 5, d: 5, items: [
+    { m: 'm04', gx: 0, gz: 0, r: 0, c: 'mustard' },
+    { m: 'm14', gx: 4, gz: 0, r: 1, c: 'charcoal' },
+    { m: 'm06', gx: 0, gz: 1, r: 1, c: 'charcoal' },
+    { m: 'm12', gx: 1, gz: 1, r: 1, c: 'blue' },
+    { m: 'm02', gx: 2, gz: 1, r: 1, c: 'forest' },
+    { m: 'm08', gx: 3, gz: 1, r: 1, c: 'terra' },
+    { m: 'm05', gx: 1, gz: 4, r: 0, c: 'mustard' },
+  ] },
+];
+
+// 공간 예시: 아파트 아이방 세 평형과 어린이집 두 반. 모듈은 600 칸에 맞추고, 마주 본 홈에 나비키가 들어가게 붙였다.
+// mods: [모듈, gx, gz, r, 색], furn: [가구, x, z, r] (r: 등판 방향 0=북 1=동 2=남 3=서, 문은 경첩 모서리).
+// 방에는 침대와 문만 두고, 모듈은 벽을 따라 붙여 가운데 바닥을 비운다. 사람은 '사람' 버튼으로만 세운다.
+const SCENES = [
+  { id: 'apt20', who: 'home', name: '20평대 아이방', room: 'apt20',
+    mods: [['m02', 2, 0, 1, 'forest'], ['m13', 3, 0, 1, 'mustard']],
+    text: '침대 옆 남는 폭에 1800 모듈 두 개를 나란히 이으면, 기어 지나고 기대앉는 구석이 생깁니다.',
+    furn: [['bed', 0.5, 1.0, 0], ['door', 2.35, 2.55, 2]] },
+  { id: 'apt30', who: 'home', name: '30평대 아이방', room: 'apt30',
+    mods: [['m12', 3, 0, 1, 'sage'], ['m03', 4, 0, 1, 'blue']],
+    text: '침대 맞은편 벽에 굴과 언덕을 붙이면, 가운데 바닥이 그대로 놀이 길이 됩니다.',
+    furn: [['bed', 0.5, 1.0, 0], ['door', 0.45, 2.85, 3]] },
+  { id: 'apt40', who: 'home', name: '40평대 아이방', room: 'apt40',
+    mods: [['m09', 4, 0, 1, 'sage'], ['m13', 2, 4, 0, 'mustard']],
+    text: '벽을 따라 감싸기와 기대앉기를 ㄱ자로 이어, 침대 앞 바닥을 넓게 비워 둡니다.',
+    furn: [['bed', 0.5, 1.0, 0], ['door', 0.45, 3.15, 3]] },
+  { id: 'dcInfant', who: 'daycare', name: '어린이집 영아반', room: 'dcInfant',
+    mods: [['m04', 0, 1, 1, 'blue'], ['m07', 1, 4, 0, 'mustard'], ['m12', 5, 2, 1, 'sage']],
+    text: '세 면을 낮은 모듈로 둘러 기어 들어가 노는 구석을 만들고, 교사 쪽 가운데는 비워 둡니다.',
+    furn: [['door', 0.45, 4.95, 3]] },
+  { id: 'dcKids', who: 'daycare', name: '어린이집 유아반', room: 'dcKids', combo: 'void', at: [2, 3],
+    text: '가장자리를 둘러 가운데를 비우면, 교사가 한눈에 살피는 놀이 마당이 생깁니다.',
+    furn: [['door', 0.45, 6.15, 3]] },
+];
+
+/* ---- js/app.js ---- */
+
+/* ---------- 기본 도구 ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const MOD = Object.fromEntries(MODULES.map(m => [m.id, m]));
+const FUR = Object.fromEntries([...FURNITURE, KID, ADULT].map(f => [f.id, f]));
+const isPerson = it => it.k === 'f' && (it.id === 'kid' || it.id === 'adult');
+const COL = Object.fromEntries(COLORS.map(c => [c.id, c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 받침이 있으면 a(을·이·은), 없으면 b(를·가·는)
+const josa = (w, a, b) => { const c = String(w).trim().slice(-1).charCodeAt(0) - 0xac00; return c >= 0 && c <= 11171 && c % 28 ? a : b; };
+const fmt = (n, d = 2) => String(+Number(n).toFixed(d));
+const lenCells = m => Math.round(m.L / 600);
+const STORE = 'playce-plan-v1';
+const newId = () => 'i' + Math.random().toString(36).slice(2, 9);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 메뉴의 각 항목은 페이지 하나다. 주소의 #이름으로 그 페이지를 연다 (index.html의 페이지 전환 스크립트가 받는다)
+const goPage = id => { if (location.hash === '#' + id) scrollTo(0, 0); else location.hash = id; };
+
+// 건축 모형 재료: 흰 판과 벽, 단면 캡만 짙게. 색은 펠트에만.
+const PAL = { stage: 0xefefec, floor: 0xefece6, plate: 0xdedad2, wall: 0xfbfbf9, cap: 0x2f2f2c, grid: 0x1d1d1b, furn: 0xf2f1ed, kid: 0xf6f4f0, key: 0xf3eee4, rib: 0xd9b46c, sel: 0x1d1d1b, bad: 0xcc3a26 };
+const WALL_T = 0.12, CUT = 1.2, CURB = 0.1, FULL = 2.4, LIFT = 0.07;
+
+/* ---------- 스프링 (감쇠비, 반응 시간 s) ---------- */
+const SP = { move: [1, 0.3], rot: [0.82, 0.4], lift: [1, 0.2], drop: [0.72, 0.5], wall: [1, 0.45] };
+function spring(s, k, target, dt, [z, resp]) {
+  const w = 2 * Math.PI / resp;
+  let p = s.p[k], v = s.v[k];
+  v += (-w * w * (p - target) - 2 * z * w * v) * dt;
+  p += v * dt;
+  s.p[k] = p; s.v[k] = v;
+  if (Math.abs(p - target) < 1e-4 && Math.abs(v) < 1e-3) { s.p[k] = target; s.v[k] = 0; return false; }
+  return true;
+}
+const rubber = (x, lo, hi, dim = 1.2) => {
+  const rb = o => (o * dim * 0.55) / (dim + 0.55 * Math.abs(o));
+  return x < lo ? lo - rb(lo - x) : x > hi ? hi + rb(x - hi) : x;
+};
+
+/* ---------- 펠트 재질 ---------- */
+function makeFeltTexture() {
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 4200; i++) {
+    const x = Math.random() * S, y = Math.random() * S, a = Math.random() * Math.PI, l = 2 + Math.random() * 7, v = Math.random() < 0.5 ? 255 : 0;
+    g.strokeStyle = `rgba(${v},${v},${v},${0.07 + Math.random() * 0.12})`; g.lineWidth = 0.6 + Math.random() * 0.9;
+    for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx + Math.cos(a) * l, y + dy + Math.sin(a) * l); g.stroke(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4;
+  return t;
+}
+const feltTex = makeFeltTexture();
+function feltMat(hex) {
+  const c = new THREE.Color(hex);
+  return new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.94, metalness: 0, sheen: 0.4, sheenRoughness: 0.8, sheenColor: c.clone().lerp(new THREE.Color(0xffffff), 0.35), bumpMap: feltTex, bumpScale: 0.5 });
+}
+function setupRenderer(r, exposure = 1, soft = false) {
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.NeutralToneMapping;
+  r.toneMappingExposure = exposure;
+  r.shadowMap.enabled = true;
+  // 플래너는 PCF + 반경으로 그림자 가장자리를 넓게 푼다 (PCFSoft는 radius를 무시)
+  r.shadowMap.type = soft ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+}
+function lightRig(r, s, envI = 0.5, sunI = 2.1, radius = 6) {
+  const pm = new THREE.PMREMGenerator(r);
+  s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  s.environmentIntensity = envI;
+  s.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c4, 0.55));
+  const sun = new THREE.DirectionalLight(0xfff4e6, sunI);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = radius;
+  s.add(sun, sun.target);
+  return { sun, pm };
+}
+const isoDir = (az, el) => new THREE.Vector3(-Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+const D2R = THREE.MathUtils.degToRad;
+
+/* ---------- 상태 ---------- */
+let state = { room: { name: '놀이방', w: 4.2, d: 4.8 }, items: [] };
+let selected = null;
+let curColor = 'sage';
+let loading = true;
+let appActive = false;
+const view = { mode: 'iso', grid: true, keys: true, xray: false };
+const find = id => state.items.find(i => i.uid === id);
+const isSolid = it => !isPerson(it);
+
+function cellsOf(it) { const L = lenCells(MOD[it.id]); return it.r % 2 === 0 ? { w: L, d: 1 } : { w: 1, d: L }; }
+function rectOf(it) {
+  if (it.k === 'm') { const { w, d } = cellsOf(it); return { x0: it.gx * CELL, z0: it.gz * CELL, x1: (it.gx + w) * CELL, z1: (it.gz + d) * CELL }; }
+  const f = FUR[it.id]; const w = (it.r % 2 ? f.d : f.w) / 1000, d = (it.r % 2 ? f.w : f.d) / 1000;
+  return { x0: it.x - w / 2, z0: it.z - d / 2, x1: it.x + w / 2, z1: it.z + d / 2 };
+}
+const overlap = (a, b, e = 1e-4) => a.x0 < b.x1 - e && b.x0 < a.x1 - e && a.z0 < b.z1 - e && b.z0 < a.z1 - e;
+const inside = (r, room, e = 1e-4) => r.x0 >= -e && r.z0 >= -e && r.x1 <= room.w + e && r.z1 <= room.d + e;
+
+function validate() {
+  const bad = new Set(); const solid = state.items.filter(isSolid);
+  for (const it of solid) if (!inside(rectOf(it), state.room)) bad.add(it.uid);
+  for (let i = 0; i < solid.length; i++) for (let j = i + 1; j < solid.length; j++)
+    if (overlap(rectOf(solid[i]), rectOf(solid[j]))) { bad.add(solid[i].uid); bad.add(solid[j].uid); }
+  return bad;
+}
+function fits(test, ignore) {
+  if (!inside(rectOf(test), state.room)) return false;
+  const r = rectOf(test);
+  return !state.items.some(o => o.uid !== ignore && isSolid(o) && overlap(r, rectOf(o)));
+}
+
+// 나비키 홈: 끝면 가운데, 옆면 양 끝에서 300mm. 반 칸 단위 정수 좌표 + 바깥 방향.
+function notches(it) {
+  const L2 = lenCells(MOD[it.id]) * 2, x = it.gx * 2, z = it.gz * 2;
+  return it.r % 2 === 0
+    ? [[x, z + 1, -1, 0], [x + L2, z + 1, 1, 0], [x + 1, z, 0, -1], [x + 1, z + 2, 0, 1], [x + L2 - 1, z, 0, -1], [x + L2 - 1, z + 2, 0, 1]]
+    : [[x + 1, z, 0, -1], [x + 1, z + L2, 0, 1], [x, z + 1, -1, 0], [x + 2, z + 1, 1, 0], [x, z + L2 - 1, -1, 0], [x + 2, z + L2 - 1, 1, 0]];
+}
+let keyList = [];
+function computeKeys() {
+  const open = new Map(), keys = [];
+  for (const it of state.items) {
+    if (it.k !== 'm') continue;
+    for (const [x, z, nx, nz] of notches(it)) {
+      const k = x + ',' + z, p = open.get(k);
+      if (p && p.uid !== it.uid && p.nx === -nx && p.nz === -nz) { keys.push({ x: x / 2 * CELL, z: z / 2 * CELL, ax: nx ? 'x' : 'z' }); open.delete(k); }
+      else open.set(k, { uid: it.uid, nx, nz });
+    }
+  }
+  return keys;
+}
+
+function freeSpot(id, pref = 0) {
+  const L = lenCells(MOD[id]);
+  const cw = Math.floor(state.room.w / CELL + 1e-6), cd = Math.floor(state.room.d / CELL + 1e-6);
+  const c = [];
+  const mods = state.items.filter(i => i.k === 'm').map(rectOf);
+  for (const r of [0, 1]) {
+    const w = r % 2 ? 1 : L, d = r % 2 ? L : 1;
+    for (let gz = 0; gz <= cd - d; gz++) for (let gx = 0; gx <= cw - w; gx++) {
+      const wall = gx === 0 || gz === 0 || gx + w === cw || gz + d === cd;
+      const q = { x0: gx * CELL, z0: gz * CELL, x1: (gx + w) * CELL, z1: (gz + d) * CELL };
+      const touch = mods.filter(m => overlap(q, { x0: m.x0 - 0.01, z0: m.z0 - 0.01, x1: m.x1 + 0.01, z1: m.z1 + 0.01 })).length;
+      c.push({ gx, gz, r, s: (wall ? 0 : 4) - Math.min(touch, 2) * 1.5 + (gz + gx) * 0.02 });
+    }
+  }
+  c.sort((a, b) => a.s - b.s);
+  for (const p of c) if (fits({ k: 'm', id, gx: p.gx, gz: p.gz, r: p.r })) return { gx: p.gx, gz: p.gz, r: p.r, ok: true };
+  return { gx: 0, gz: 0, r: pref, ok: false };
+}
+// 사람 피규어 자리: (x0, z0)에서 나선으로 넓혀 가며 모듈·가구·다른 사람과 겹치지 않는 첫 자리
+function personSpot(items, room, id, x0, z0) {
+  const t = { k: 'f', id, x: x0, z: z0, r: 0 };
+  for (let s = 0; s < 90; s++) {
+    const a = s * 2.4, rr = s * 0.07; t.x = x0 + Math.cos(a) * rr; t.z = z0 + Math.sin(a) * rr;
+    const r = rectOf(t);
+    if (inside(r, room) && !items.some(o => overlap(r, rectOf(o), -0.04))) return { x: +t.x.toFixed(2), z: +t.z.toFixed(2), r: 0 };
+  }
+  return { x: +x0.toFixed(2), z: +z0.toFixed(2), r: 0 };
+}
+// 성인과 아이를 한 쌍으로: 아이를 먼저 두고 성인은 그 옆에
+function peoplePair(items, room, x0, z0) {
+  const kid = { uid: newId(), k: 'f', id: 'kid', ...personSpot(items, room, 'kid', x0, z0) };
+  const adult = { uid: newId(), k: 'f', id: 'adult', ...personSpot([...items, kid], room, 'adult', kid.x + 0.5, kid.z + 0.05) };
+  return [adult, kid];
+}
+function freeSpotFurn(id) {
+  const f = FUR[id]; const { w: W, d: D } = state.room;
+  if (FUR[id] && (id === 'kid' || id === 'adult')) return personSpot(state.items, state.room, id, W / 2, D / 2);
+  const tries = [];
+  for (const pass of [0, 1]) {
+    for (const side of ['h', 'v']) {
+      const r = (side === 'h') === (pass === 0) ? 0 : 1;
+      const fw = (r ? f.d : f.w) / 1000, fd = (r ? f.w : f.d) / 1000;
+      if (side === 'h') for (let x = fw / 2; x <= W - fw / 2 + 1e-6; x += 0.1) { tries.push({ x, z: fd / 2, r }); tries.push({ x, z: D - fd / 2, r: r ? 1 : 2 }); }
+      else for (let z = fd / 2; z <= D - fd / 2 + 1e-6; z += 0.1) { tries.push({ x: fw / 2, z, r: r ? 3 : 0 }); tries.push({ x: W - fw / 2, z, r }); }
+    }
+  }
+  for (const t of tries) if (fits({ k: 'f', id, ...t })) return { x: +t.x.toFixed(2), z: +t.z.toFixed(2), r: t.r };
+  return { x: W / 2, z: D / 2, r: 0 };
+}
+
+function comboItems(cid, at, room) {
+  const c = COMBOS.find(x => x.id === cid);
+  const cw = Math.floor(room.w / CELL + 1e-6), cd = Math.floor(room.d / CELL + 1e-6);
+  const ox = at ? at[0] : Math.max(0, Math.floor((cw - c.w) / 2)), oz = at ? at[1] : Math.max(0, Math.floor((cd - c.d) / 2));
+  return { items: c.items.map(t => ({ uid: newId(), k: 'm', id: t.m, gx: ox + t.gx, gz: oz + t.gz, r: t.r, c: t.c })), tight: c.w > cw || c.d > cd };
+}
+function sceneState(sid) {
+  const s = SCENES.find(x => x.id === sid), r = ROOMS.find(x => x.id === s.room);
+  const st = { room: { name: r.name, w: r.w, d: r.d }, items: [] };
+  const people = [];
+  for (const [id, x, z, rr] of s.furn) { if (id === 'kid') people.push([x, z]); else st.items.push({ uid: newId(), k: 'f', id, x, z, r: rr }); }
+  if (s.combo) st.items.push(...comboItems(s.combo, s.at, st.room).items);
+  for (const [id, gx, gz, rr, c] of (s.mods || [])) st.items.push({ uid: newId(), k: 'm', id, gx, gz, r: rr, c });
+  for (const [x, z] of people) st.items.push(...peoplePair(st.items, st.room, x, z));
+  return st;
+}
+function sanitize(st) {
+  const ok = st && st.room && +st.room.w > 0 && +st.room.d > 0 && Array.isArray(st.items);
+  if (!ok) return null;
+  const room = { name: String(st.room.name || '직접 입력').slice(0, 30), w: Math.min(15, Math.max(1.8, +st.room.w)), d: Math.min(15, Math.max(1.8, +st.room.d)) };
+  const items = [];
+  for (const i of st.items) {
+    if (i.k === 'm' && MOD[i.id]) items.push({ uid: newId(), k: 'm', id: i.id, gx: i.gx | 0, gz: i.gz | 0, r: ((i.r | 0) % 4 + 4) % 4, c: COL[i.c] ? i.c : MOD[i.id].color });
+    else if (i.k === 'f' && FUR[i.id]) items.push({ uid: newId(), k: 'f', id: i.id, x: +i.x || 0, z: +i.z || 0, r: ((i.r | 0) % 4 + 4) % 4 });
+  }
+  return { room, items };
+}
+
+/* ---------- 플래너 3D ---------- */
+const stage = $('#stage'), viewport = $('#viewport');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  $('#loadTxt').textContent = '이 브라우저에서는 3D 화면을 열 수 없어요. 최신 크롬, 사파리, 엣지에서 열어 주세요.';
+  throw e;
+}
+setupRenderer(renderer, 1.0, true);
+const canvas = renderer.domElement;
+canvas.setAttribute('aria-label', '3D 배치 화면. 모듈을 끌어 옮길 수 있습니다.');
+viewport.append(canvas);
+const labelR = new CSS2DRenderer();
+labelR.domElement.className = 'labels';
+viewport.append(labelR.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PAL.stage);
+const { sun } = lightRig(renderer, scene, 0.62, 1.55, 3.2);
+
+const roomG = new THREE.Group(), itemsG = new THREE.Group(), keysG = new THREE.Group(), marksG = new THREE.Group();
+scene.add(roomG, itemsG, keysG, marksG);
+
+/* 밝은 오크 마루: 폭 150mm 판, 길이 600~1500mm 엇갈림. 1.2m 한 장이 끊김 없이 반복된다. */
+const FLOOR_TILE = 1.2;
+function makeOakTexture() {
+  const S = 1024, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'), rows = 8, rh = S / rows, px = S / FLOOR_TILE;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const base = [228, 214, 191];
+  for (let r = 0; r < rows; r++) {
+    let x = -rnd() * px * 1.2;
+    while (x < S) {
+      const len = px * (0.6 + rnd() * 0.9), t = (rnd() - 0.5) * 16, warm = (rnd() - 0.5) * 8;
+      const col = `rgb(${base[0] + t + warm},${base[1] + t},${base[2] + t - warm})`;
+      for (const dx of [-S, 0, S]) {
+        const x0 = x + dx, y0 = r * rh;
+        g.fillStyle = col; g.fillRect(x0, y0, len, rh);
+        for (let k = 0; k < 26; k++) { // 결: 판 길이 방향의 가는 줄
+          const yy = y0 + 2 + rnd() * (rh - 4), a = 0.025 + rnd() * 0.05;
+          g.strokeStyle = rnd() < 0.5 ? `rgba(120,88,52,${a})` : `rgba(255,248,232,${a})`;
+          g.lineWidth = 0.6 + rnd() * 1.4; g.beginPath(); g.moveTo(x0, yy);
+          g.bezierCurveTo(x0 + len * 0.3, yy + (rnd() - 0.5) * 6, x0 + len * 0.7, yy + (rnd() - 0.5) * 6, x0 + len, yy + (rnd() - 0.5) * 3); g.stroke();
+        }
+        g.fillStyle = 'rgba(92,70,44,0.32)'; g.fillRect(x0, y0, 1.6, rh); // 끝 이음
+      }
+      x += len;
+    }
+    g.fillStyle = 'rgba(92,70,44,0.30)'; g.fillRect(0, r * rh, S, 1.6); // 긴 이음
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const oakTex = makeOakTexture();
+const floorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: oakTex, roughness: 0.62 });
+const plateMat = new THREE.MeshStandardMaterial({ color: PAL.plate, roughness: 0.9 });
+const wallMat = new THREE.MeshStandardMaterial({ color: PAL.wall, roughness: 0.95 });
+const capMat = new THREE.MeshBasicMaterial({ color: PAL.cap });
+const gridMat = new THREE.LineBasicMaterial({ color: 0x5b4a36, transparent: true, opacity: 0.22 });
+const furnMat = new THREE.MeshStandardMaterial({ color: PAL.furn, roughness: 0.8 });
+// 가구 재료: 흰 도장, 밝은 오크, 리넨, 책등(채도 낮은 중간색)
+const M = {
+  white: new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.55 }),
+  oak: new THREE.MeshStandardMaterial({ color: 0xc9ad84, roughness: 0.6 }),
+  linen: new THREE.MeshStandardMaterial({ color: 0xf1eee7, roughness: 0.95 }),
+  duvet: new THREE.MeshStandardMaterial({ color: 0xdcd8cf, roughness: 0.95 }),
+  sofa: new THREE.MeshStandardMaterial({ color: 0xcfc9bd, roughness: 0.95 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x3a3936, roughness: 0.5 }),
+  books: [0xd9d2c4, 0xb9b0a0, 0x8e8a82, 0xe8e3d8, 0xa7a196, 0x6f7477].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 })),
+};
+// 사람 피규어: 건축 모형용 무광 회백색
+const personMat = new THREE.MeshStandardMaterial({ color: 0xe6e3dc, roughness: 0.82 });
+const keyMat = feltMat('#' + PAL.key.toString(16).padStart(6, '0'));
+const ribMat = new THREE.MeshStandardMaterial({ color: PAL.rib, roughness: 0.7 });
+const selMat = new THREE.MeshBasicMaterial({ color: PAL.sel });
+const badMat = new THREE.MeshBasicMaterial({ color: PAL.bad });
+const doorMat = new THREE.MeshBasicMaterial({ color: PAL.grid, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false });
+const doorLeafMat = new THREE.MeshStandardMaterial({ color: PAL.wall, roughness: 0.7 });
+const shadowMat = new THREE.ShadowMaterial({ opacity: 0.09 });
+
+const geo = {};
+const furnGeo = {};
+function mkLabel(text, cls) { const d = document.createElement('div'); d.className = cls; d.textContent = text; return d; }
+function disposeTree(o, keepGeo) {
+  o.traverse(c => {
+    if (c.element) c.element.remove();
+    if (c.isMesh || c.isLineSegments) { if (!keepGeo && c.geometry && !c.geometry.userData.shared) c.geometry.dispose(); }
+  });
+}
+function clearGroup(g, keepGeo) { for (const c of [...g.children]) { disposeTree(c, keepGeo); g.remove(c); } }
+
+/* 방: 건축 모형처럼 흰 판 + 단면 벽. 카메라 쪽 벽은 턱만 남긴다. */
+let roomKey = '', gridLines = null;
+const walls = [];
+function buildRoom() {
+  clearGroup(roomG); walls.length = 0;
+  const { w, d } = state.room, t = WALL_T, pt = 0.06;
+  roomKey = w + 'x' + d;
+  oakTex.repeat.set((w + 2 * t) / FLOOR_TILE, (d + 2 * t) / FLOOR_TILE);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * t, pt, d + 2 * t), [plateMat, plateMat, floorMat, plateMat, plateMat, plateMat]);
+  plate.position.set(w / 2, -pt / 2, d / 2); plate.receiveShadow = plate.castShadow = true; roomG.add(plate);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), shadowMat);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(w / 2, -pt - 0.001, d / 2); ground.receiveShadow = true; ground.userData.noAO = true; roomG.add(ground);
+  const pts = [];
+  for (let x = CELL; x < w - 1e-6; x += CELL) pts.push(x, 0.002, 0, x, 0.002, d);
+  for (let z = CELL; z < d - 1e-6; z += CELL) pts.push(0, 0.002, z, w, 0.002, z);
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  gridLines = new THREE.LineSegments(gg, gridMat); gridLines.visible = view.grid; roomG.add(gridLines);
+  const mk = (sx, sz, x, z, ox, oz) => {
+    const g = new THREE.BoxGeometry(sx, FULL, sz); g.translate(0, FULL / 2, 0);
+    const m = new THREE.Mesh(g, [wallMat, wallMat, capMat, wallMat, wallMat, wallMat]);
+    m.position.set(x, 0, z); m.receiveShadow = true; roomG.add(m);
+    const h0 = wallTarget({ center: new THREE.Vector3(x, 0, z), out: new THREE.Vector3(ox, 0, oz) });
+    const wl = { mesh: m, sx, sz, center: new THREE.Vector3(x, 0, z), out: new THREE.Vector3(ox, 0, oz), s: { p: { h: h0 }, v: { h: 0 } } };
+    m.scale.y = h0 / FULL; walls.push(wl);
+  };
+  mk(w + 2 * t, t, w / 2, -t / 2, 0, -1); mk(w + 2 * t, t, w / 2, d + t / 2, 0, 1);
+  mk(t, d, -t / 2, d / 2, -1, 0); mk(t, d, w + t / 2, d / 2, 1, 0);
+  const lw = new CSS2DObject(mkLabel(fmt(w) + ' m', 'lbl dim')); lw.position.set(w / 2, 0, d + 0.42); roomG.add(lw);
+  const ld = new CSS2DObject(mkLabel(fmt(d) + ' m', 'lbl dim')); ld.position.set(-0.5, 0, d / 2); roomG.add(ld);
+  const s = Math.max(w, d);
+  sun.position.set(w / 2 - s * 0.7 - 1, s * 1.5 + 4, d / 2 - s * 0.35 - 1); sun.target.position.set(w / 2, 0, d / 2);
+  const c = sun.shadow.camera, e = s * 0.85 + 1.5;
+  c.left = -e; c.right = e; c.top = e; c.bottom = -e; c.near = 0.5; c.far = s * 6 + 24; c.updateProjectionMatrix();
+}
+const _v = new THREE.Vector3();
+function wallTarget(wl) {
+  if (view.mode === 'plan' || !camera) return CUT;
+  _v.copy(camera.position).sub(wl.center).setY(0).normalize();
+  if (_v.dot(wl.out) > 0.15) return CURB;
+  return view.mode === 'kid' ? FULL : CUT;
+}
+
+/* 사람 피규어: 성인 170cm(머리 = 키의 1/7.5, 다리 0.47H), 아이 105cm(머리 = 1/5.2, 다리 0.43H).
+   단위 m. torso는 [반지름, 높이] 회전 단면, 몸 두께는 dz 배율. */
+const BODY = {
+  adult: { head: [0.078, 0.112, 0.094], headY: 1.588, neck: [0.048, 1.42, 1.5], dz: 0.62,
+    torso: [[0, 0.79], [0.15, 0.81], [0.172, 0.9], [0.148, 1.04], [0.166, 1.2], [0.192, 1.35], [0.13, 1.42], [0.05, 1.445], [0, 1.45]],
+    leg: { x: 0.086, top: 0.84, r0: 0.074, r1: 0.044 }, foot: [0.085, 0.06, 0.24, 0.028],
+    arm: { x: 0.198, y: 1.37, len: 0.6, r0: 0.046, r1: 0.031, tilt: 0.07, hand: 0.042 } },
+  kid: { head: [0.076, 0.1, 0.088], headY: 0.95, neck: [0.034, 0.8, 0.87], dz: 0.74,
+    torso: [[0, 0.44], [0.1, 0.46], [0.116, 0.52], [0.118, 0.62], [0.116, 0.7], [0.122, 0.765], [0.08, 0.815], [0.034, 0.835], [0, 0.84]],
+    leg: { x: 0.056, top: 0.5, r0: 0.05, r1: 0.035 }, foot: [0.062, 0.045, 0.16, 0.02],
+    arm: { x: 0.124, y: 0.78, len: 0.37, r0: 0.033, r1: 0.025, tilt: 0.1, hand: 0.029 } },
+};
+const personGeo = {};
+function personParts(id) {
+  if (personGeo[id]) return personGeo[id];
+  const b = BODY[id], parts = [];
+  const add = (gm, x, y, z, rz = 0, sz = 1) => { gm.userData.shared = true; parts.push({ gm, x, y, z, rz, sz }); };
+  add(new THREE.SphereGeometry(1, 28, 20).scale(...b.head), 0, b.headY, 0);
+  add(new THREE.CylinderGeometry(b.neck[0], b.neck[0] * 1.1, b.neck[2] - b.neck[1], 16), 0, (b.neck[1] + b.neck[2]) / 2, 0);
+  add(new THREE.LatheGeometry(b.torso.map(([r, y]) => new THREE.Vector2(r, y)), 32), 0, 0, 0, 0, b.dz);
+  const L = b.leg, lh = L.top - 0.05;
+  const leg = new THREE.CylinderGeometry(L.r0, L.r1, lh, 16); leg.translate(0, 0.05 + lh / 2, 0);
+  for (const s of [-1, 1]) add(leg, s * L.x, 0, 0);
+  const [fw, fh, fd, fr] = b.foot, foot = new RoundedBoxGeometry(fw, fh, fd, 2, fr); foot.translate(0, fh / 2, fd * 0.22);
+  for (const s of [-1, 1]) add(foot, s * L.x, 0, 0);
+  const A = b.arm, arm = new THREE.CylinderGeometry(A.r0, A.r1, A.len, 14); arm.translate(0, -A.len / 2, 0);
+  const hand = new THREE.SphereGeometry(A.hand, 14, 10).scale(0.8, 1.2, 0.9); hand.translate(0, -A.len - A.hand * 0.6, 0);
+  const sh = new THREE.SphereGeometry(A.r0 * 1.15, 16, 10);
+  for (const s of [-1, 1]) { add(arm, s * A.x, A.y, 0, s * A.tilt); add(hand, s * A.x, A.y, 0, s * A.tilt); add(sh, s * A.x, A.y, 0); }
+  return (personGeo[id] = parts);
+}
+function makePerson(id) {
+  const g = new THREE.Group();
+  for (const p of personParts(id)) {
+    const m = new THREE.Mesh(p.gm, personMat); m.position.set(p.x, p.y, p.z); m.rotation.z = p.rz; m.scale.z = p.sz;
+    m.castShadow = m.receiveShadow = true; g.add(m);
+  }
+  return g;
+}
+
+/* 가구: 실제 치수의 단순한 제품 모형 (판재, 쿠션, 다리). 원점은 바닥 가운데, 뒤쪽은 -z. */
+let fseed = 1; const frnd = () => (fseed = (fseed * 16807) % 2147483647) / 2147483647;
+function bx(g, mat, w, h, d, x, y0, z, r = 0) {
+  const m = new THREE.Mesh(r ? new RoundedBoxGeometry(w, h, d, 2, r) : new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y0 + h / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function addBooks(g, x0, x1, y0, hMax, z0, d) {
+  const list = []; let x = x0 + 0.01;
+  while (x < x1 - 0.03) {
+    if (frnd() < 0.12) { x += 0.04 + frnd() * 0.08; continue; } // 빈 칸
+    const w = 0.018 + frnd() * 0.03; if (x + w > x1 - 0.01) break;
+    list.push({ x: x + w / 2, w, h: Math.min(hMax - 0.03, 0.17 + frnd() * 0.12), d: d * (0.72 + frnd() * 0.2), c: (frnd() * M.books.length) | 0 });
+    x += w + 0.002;
+  }
+  if (!list.length) return;
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.85 }), list.length);
+  const mt = new THREE.Matrix4(), col = new THREE.Color();
+  list.forEach((b, i) => {
+    mt.makeScale(b.w, b.h, b.d).setPosition(b.x, y0 + b.h / 2, z0 + b.d / 2);
+    im.setMatrixAt(i, mt); im.setColorAt(i, col.copy(M.books[b.c].color));
+  });
+  im.castShadow = im.receiveShadow = true; g.add(im);
+}
+function carcass(g, W, H, D, shelves, divX = []) {
+  const t = 0.018, base = 0.05;
+  for (const s of [-1, 1]) bx(g, M.white, t, H, D, s * (W / 2 - t / 2), 0, 0);
+  bx(g, M.white, W - 2 * t, t, D, 0, H - t, 0);
+  bx(g, M.white, W - 2 * t, base, D - 0.04, 0, 0, 0);
+  bx(g, M.white, W - 2 * t, H - base - t, 0.008, 0, base, -D / 2 + 0.004);
+  for (const y of shelves) bx(g, M.white, W - 2 * t, t, D - 0.01, 0, y, 0.005);
+  for (const x of divX) bx(g, M.white, t, H - base - t, D - 0.01, x, base, 0.005);
+}
+function makeFurniture(id) {
+  const f = FUR[id], W = f.w / 1000, D = f.d / 1000, H = f.h / 1000, g = new THREE.Group();
+  fseed = 11 + id.length * 97;
+  if (id === 'bed') {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(g, M.oak, 0.05, 0.1, 0.05, sx * (W / 2 - 0.06), 0, sz * (D / 2 - 0.06));
+    bx(g, M.oak, W, 0.15, D, 0, 0.1, 0, 0.01);
+    bx(g, M.oak, W, 0.82, 0.04, 0, 0.1, -D / 2 + 0.02, 0.012);
+    bx(g, M.linen, W - 0.04, 0.2, D - 0.07, 0, 0.25, 0.02, 0.05);
+    bx(g, M.linen, 0.6, 0.11, 0.36, 0, 0.42, -D / 2 + 0.28, 0.05);
+    bx(g, M.duvet, W + 0.02, 0.07, D * 0.6, 0, 0.42, D / 2 - D * 0.3 - 0.01, 0.03);
+  } else if (id === 'shelf') {
+    const s = [0.43, 0.81]; carcass(g, W, H, D, s);
+    for (const y of [0.05, ...s.map(v => v + 0.018)]) addBooks(g, -W / 2 + 0.018, W / 2 - 0.018, y, 0.36, -D / 2 + 0.012, D - 0.04);
+  } else if (id === 'lowshelf') {
+    carcass(g, W, H, D, [0.31], [0]);
+    addBooks(g, -W / 2 + 0.018, -0.009, 0.05, 0.25, -D / 2 + 0.012, D - 0.04);
+    addBooks(g, 0.009, W / 2 - 0.018, 0.328, 0.25, -D / 2 + 0.012, D - 0.04);
+    bx(g, M.oak, W / 2 - 0.08, 0.2, D - 0.06, W / 4, 0.05, 0.01, 0.01); // 수납 바구니
+    bx(g, M.oak, W / 2 - 0.08, 0.2, D - 0.06, -W / 4, 0.328, 0.01, 0.01);
+  } else if (id === 'sofa') {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(g, M.dark, 0.04, 0.08, 0.04, sx * (W / 2 - 0.08), 0, sz * (D / 2 - 0.08));
+    bx(g, M.sofa, W, 0.2, D, 0, 0.08, 0, 0.04);
+    for (const s of [-1, 1]) bx(g, M.sofa, 0.18, 0.4, D, s * (W / 2 - 0.09), 0.26, 0, 0.06);
+    const cw = (W - 0.36) / 2;
+    for (const s of [-1, 1]) bx(g, M.sofa, cw - 0.01, 0.16, D - 0.22, s * cw / 2, 0.27, 0.1, 0.06);
+    bx(g, M.sofa, W - 0.36, 0.52, 0.2, 0, 0.27, -D / 2 + 0.11, 0.07);
+  } else if (id === 'desk') {
+    bx(g, M.oak, W, 0.025, D, 0, H - 0.025, 0, 0.004);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(g, M.white, 0.035, H - 0.025, 0.035, sx * (W / 2 - 0.04), 0, sz * (D / 2 - 0.04));
+    bx(g, M.white, W - 0.12, 0.08, 0.018, 0, H - 0.13, -D / 2 + 0.05);
+  } else if (id === 'table') {
+    bx(g, M.oak, W, 0.028, D, 0, H - 0.028, 0, 0.012);
+    const leg = new THREE.CylinderGeometry(0.022, 0.02, H - 0.028, 16);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const m = new THREE.Mesh(leg, M.white); m.position.set(sx * (W / 2 - 0.09), (H - 0.028) / 2, sz * (D / 2 - 0.09)); m.castShadow = true; g.add(m);
+    }
+  } else {
+    if (!furnGeo[id]) { furnGeo[id] = new RoundedBoxGeometry(W, H, D, 3, 0.025); furnGeo[id].userData.shared = true; }
+    const m = new THREE.Mesh(furnGeo[id], furnMat); m.position.y = H / 2; m.castShadow = m.receiveShadow = true; g.add(m);
+  }
+  return g;
+}
+
+const objs = new Map();
+let dropIds = new Set(), dropAll = false;
+function makeObj(it) {
+  const g = new THREE.Group(); g.userData.uid = it.uid;
+  const o = { obj: g, kind: it.k + it.id, c: it.c, mat: null, num: null, held: null, wait: 0 };
+  if (it.k === 'm') {
+    const m = MOD[it.id];
+    o.mat = feltMat(COL[it.c].hex); setXray(o.mat);
+    const shell = new THREE.Mesh(geo[it.id].shell, o.mat); shell.castShadow = shell.receiveShadow = true; g.add(shell);
+    if (geo[it.id].ribs) { const rb = new THREE.Mesh(geo[it.id].ribs, ribMat); rb.visible = view.xray; rb.userData.rib = true; g.add(rb); }
+    o.num = new CSS2DObject(mkLabel(String(m.no), 'lbl num')); o.num.position.set(0, m.H / 1000 + 0.05, 0); o.num.visible = view.mode === 'plan'; g.add(o.num);
+  } else if (isPerson(it)) {
+    g.add(makePerson(it.id));
+  } else if (it.id === 'door') {
+    const arc = new THREE.Mesh(new THREE.CircleGeometry(0.9, 36, 0, Math.PI / 2), doorMat); arc.rotation.x = Math.PI / 2; arc.position.set(-0.45, 0.004, -0.45); g.add(arc);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 0.9), doorLeafMat); leaf.position.set(-0.43, 0.02, 0); leaf.castShadow = true; g.add(leaf);
+    o.lbl = new CSS2DObject(mkLabel('문', 'lbl')); o.lbl.position.set(0, 0.1, 0); g.add(o.lbl);
+  } else {
+    const f = FUR[it.id];
+    g.add(makeFurniture(it.id));
+    o.lbl = new CSS2DObject(mkLabel(f.name, 'lbl')); o.lbl.position.set(0, f.h / 1000 + 0.12, 0); g.add(o.lbl);
+  }
+  if (o.lbl) o.lbl.visible = view.mode === 'plan';
+  return o;
+}
+function setXray(mat) { mat.transparent = view.xray; mat.opacity = view.xray ? 0.2 : 1; mat.depthWrite = !view.xray; mat.needsUpdate = true; }
+function removeObj(id) { const o = objs.get(id); if (!o) return; disposeTree(o.obj, false); itemsG.remove(o.obj); o.mat?.dispose(); objs.delete(id); }
+function targetOf(it) {
+  if (it.k === 'm') { const { w, d } = cellsOf(it); return { x: (it.gx + w / 2) * CELL, z: (it.gz + d / 2) * CELL }; }
+  return { x: it.x, z: it.z };
+}
+function place(o, it, fresh, idx) {
+  const t = targetOf(it);
+  o.tx = t.x; o.tz = t.z;
+  if (fresh) {
+    o.r = it.r; o.trot = -it.r * Math.PI / 2;
+    const drop = !reduced && (dropIds.has(it.uid) || dropAll);
+    o.s = { p: { x: t.x, z: t.z, y: drop ? 0.7 : 0, r: o.trot }, v: { x: 0, z: 0, y: 0, r: 0 } };
+    o.dropping = drop; o.wait = drop && dropAll ? idx * 0.06 : 0;
+    o.obj.visible = !o.wait;
+    o.obj.position.set(o.s.p.x, o.s.p.y, o.s.p.z); o.obj.rotation.y = o.trot;
+  } else if (o.r !== it.r) {
+    let dl = ((it.r - o.r) % 4 + 4) % 4; if (dl === 3) dl = -1; if (dl === 2) dl = 2;
+    o.trot -= dl * Math.PI / 2; o.r = it.r;
+  }
+}
+function frameGeo(w, d, t) {
+  const o = 0.035, W = w / 2 + o, D = d / 2 + o, iw = W - t, id = D - t;
+  const s = new THREE.Shape(); s.moveTo(-W, -D); s.lineTo(W, -D); s.lineTo(W, D); s.lineTo(-W, D); s.lineTo(-W, -D);
+  const h = new THREE.Path(); h.moveTo(-iw, -id); h.lineTo(-iw, id); h.lineTo(iw, id); h.lineTo(iw, -id); h.lineTo(-iw, -id); s.holes.push(h);
+  return new THREE.ShapeGeometry(s);
+}
+
+function sync() {
+  if (loading) return;
+  if (roomKey !== state.room.w + 'x' + state.room.d) { buildRoom(); setView(view.mode); }
+  const bad = validate(), seen = new Set();
+  let fresh = 0;
+  for (const it of state.items) {
+    seen.add(it.uid);
+    let o = objs.get(it.uid), isNew = false;
+    if (o && o.kind !== it.k + it.id) { removeObj(it.uid); o = null; }
+    if (!o) { o = makeObj(it); objs.set(it.uid, o); itemsG.add(o.obj); isNew = true; }
+    if (o.mat && o.c !== it.c) { const c = new THREE.Color(COL[it.c].hex); o.mat.color.copy(c); o.mat.sheenColor.copy(c.clone().lerp(new THREE.Color(0xffffff), 0.35)); o.c = it.c; }
+    if (o.mat) o.mat.emissive.set(bad.has(it.uid) ? 0x5a0a00 : 0x000000);
+    place(o, it, isNew, isNew && it.k === 'm' ? fresh++ : 0);
+  }
+  dropIds.clear(); dropAll = false;
+  for (const id of [...objs.keys()]) if (!seen.has(id)) removeObj(id);
+  clearGroup(marksG);
+  for (const it of state.items) {
+    const sel = it.uid === selected, b = bad.has(it.uid);
+    if (!sel && !b) continue;
+    const r = rectOf(it), m = new THREE.Mesh(frameGeo(r.x1 - r.x0, r.z1 - r.z0, b && !sel ? 0.03 : 0.04), b ? badMat : selMat);
+    m.rotation.x = -Math.PI / 2; m.position.set((r.x0 + r.x1) / 2, 0.006, (r.z0 + r.z1) / 2); marksG.add(m);
+  }
+  keyList = computeKeys();
+  clearGroup(keysG, true);
+  if (view.keys) for (const k of keyList) {
+    const m = new THREE.Mesh(geo.key.key, keyMat); m.position.set(k.x, 0.0006, k.z); m.rotation.y = k.ax === 'x' ? 0 : Math.PI / 2; m.castShadow = m.receiveShadow = true; keysG.add(m);
+  }
+  renderStats(bad); renderSelCard(bad);
+  lastBad = bad; renderPlan();
+  $('#emptyHint').hidden = state.items.some(i => i.k === 'm');
+  needs = true;
+}
+
+/* 카메라: 기본은 정투영 아이소 (건축 축측도) */
+const persp = new THREE.PerspectiveCamera(60, 1, 0.08, 80);
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 140);
+let camera = ortho, controls = null, needs = true;
+const ISO = isoDir(D2R(38), D2R(34));
+
+/* 후처리: 화면 공간 AO(GTAO)로 모듈 밑, 벽 모서리, 가구 사이에 접촉 그림자를 넣는다.
+   카메라가 바뀌면 GTAO 셰이더의 투영 정의가 달라지므로 다시 만든다. */
+let composer = null, gtao = null;
+// 그림자 받이 바닥처럼 AO에 끼면 벽 바깥에 헤일로를 만드는 것은 법선·깊이 패스에서 뺀다 (userData.noAO)
+class RoomAOPass extends GTAOPass {
+  overrideVisibility() { super.overrideVisibility(); this.scene.traverse(o => { if (o.userData.noAO) o.visible = false; }); }
+}
+function buildComposer() {
+  const w = Math.max(1, viewport.clientWidth), h = Math.max(1, viewport.clientHeight), pr = renderer.getPixelRatio();
+  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); gtao?.dispose(); }
+  const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: 4 });
+  composer = new EffectComposer(renderer, rt);
+  composer.addPass(new RenderPass(scene, camera));
+  gtao = new RoomAOPass(scene, camera, w * pr, h * pr);
+  gtao.output = GTAOPass.OUTPUT.Default;
+  gtao.blendIntensity = 1;
+  const small = w < 700;
+  gtao.updateGtaoMaterial({ radius: 0.32, distanceExponent: 1.6, thickness: 1.2, scale: 1.25, samples: small ? 12 : 16, distanceFallOff: 1, screenSpaceRadius: false });
+  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 7, radiusExponent: 1.5, rings: 2, samples: small ? 12 : 16 });
+  gtao.enabled = !view.xray;
+  composer.addPass(gtao);
+  composer.addPass(new OutputPass());
+  composer.setSize(w, h);
+}
+function draw() { if (!viewport.clientWidth) return; if (composer) composer.render(); else renderer.render(scene, camera); }
+
+/* 아이소 화면 맞춤: 바닥판과 보이는 벽 높이(뒤 벽 CUT, 앞 벽 CURB)를 카메라 좌표로 옮겨
+   그 상자의 가운데가 화면 가운데에 오도록 절두체를 잡는다. 카메라가 목표를 본 뒤에 불러야 한다. */
+function fitOrtho() {
+  const vw = viewport.clientWidth, vh = viewport.clientHeight; if (!vw || !vh) return;
+  const a = vw / vh;
+  ortho.updateMatrixWorld(true);
+  const inv = ortho.matrixWorldInverse, { w, d } = state.room, t = WALL_T;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const add = (x, y, z) => { _v.set(x, y, z).applyMatrix4(inv); x0 = Math.min(x0, _v.x); x1 = Math.max(x1, _v.x); y0 = Math.min(y0, _v.y); y1 = Math.max(y1, _v.y); };
+  for (const x of [-t, w + t]) for (const z of [-t, d + t]) add(x, -0.06, z);
+  if (view.mode !== 'plan') for (const wl of walls) {
+    const h = wallTarget(wl), { x, z } = wl.center;
+    for (const sx of [-wl.sx / 2, wl.sx / 2]) for (const sz of [-wl.sz / 2, wl.sz / 2]) add(x + sx, h, z + sz);
+  }
+  const pad = view.mode === 'plan' ? 0.7 : 0.5;
+  const hw = (x1 - x0) / 2 + pad, hh = (y1 - y0) / 2 + pad;
+  const half = Math.max(hh, hw / a), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  ortho.left = cx - half * a; ortho.right = cx + half * a; ortho.top = cy + half; ortho.bottom = cy - half;
+  ortho.updateProjectionMatrix();
+}
+function resize() {
+  const w = viewport.clientWidth, h = viewport.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h); labelR.setSize(w, h); composer?.setSize(w, h);
+  persp.aspect = w / h; persp.updateProjectionMatrix();
+  if (camera === ortho) fitOrtho();
+  needs = true;
+}
+function makeControls() {
+  if (controls) controls.dispose();
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.1;
+  controls.addEventListener('change', () => { needs = true; });
+  controls.touches = { ONE: null, TWO: THREE.TOUCH.DOLLY_ROTATE };
+}
+function setView(mode) {
+  view.mode = mode;
+  const { w, d } = state.room, cx = w / 2, cz = d / 2;
+  if (mode === 'plan' || mode === 'iso') {
+    camera = ortho; ortho.zoom = 1; ortho.up.set(0, 1, 0);
+    const tgt = new THREE.Vector3(cx, mode === 'plan' ? 0 : 0.3, cz);
+    if (mode === 'plan') ortho.position.set(cx, 60, cz + 0.0001); else ortho.position.copy(tgt).addScaledVector(ISO, 60);
+    ortho.lookAt(tgt);
+    makeControls(); controls.target.copy(tgt); controls.minZoom = 0.5; controls.maxZoom = 6; controls.zoomToCursor = true;
+    if (mode === 'plan') { controls.enableRotate = false; controls.screenSpacePanning = true; }
+    else { controls.maxPolarAngle = Math.PI * 0.46; controls.minPolarAngle = Math.PI * 0.12; }
+  } else {
+    camera = persp; persp.fov = 62; persp.updateProjectionMatrix();
+    persp.position.set(Math.min(0.45, w * 0.12), 0.95, d - Math.min(0.45, d * 0.12));
+    makeControls(); controls.target.set(cx, 0.45, cz); controls.maxPolarAngle = Math.PI * 0.62; controls.minDistance = 0.4; controls.maxDistance = Math.hypot(w, d);
+  }
+  // OrbitControls는 만들 때 원점을 보도록 카메라를 돌려 놓으므로, 목표를 다시 보게 한 뒤에 화면을 맞춘다
+  controls.update(); buildComposer(); resize();
+  for (const o of objs.values()) { if (o.num) o.num.visible = mode === 'plan'; if (o.lbl) o.lbl.visible = mode === 'plan'; }
+  $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+  needs = true;
+}
+new ResizeObserver(resize).observe(viewport);
+
+function animate(dt) {
+  let busy = false;
+  const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n;
+  for (const o of objs.values()) {
+    if (!o.s) continue;
+    if (o.wait > 0) { o.wait -= dt; busy = true; if (o.wait > 0) continue; o.obj.visible = true; }
+    for (let i = 0; i < n; i++) {
+      if (o.held) { o.s.p.x = o.held.x; o.s.p.z = o.held.z; }
+      else { busy = spring(o.s, 'x', o.tx, h, SP.move) | busy; busy = spring(o.s, 'z', o.tz, h, SP.move) | busy; }
+      const yb = spring(o.s, 'y', o.held ? LIFT : 0, h, o.dropping ? SP.drop : SP.lift); busy = yb | busy;
+      if (!yb && !o.held) o.dropping = false;
+      busy = spring(o.s, 'r', o.trot, h, SP.rot) | busy;
+    }
+    if (o.held) busy = true;
+    o.obj.position.set(o.s.p.x, Math.max(0, o.s.p.y), o.s.p.z); o.obj.rotation.y = o.s.p.r;
+  }
+  for (const wl of walls) {
+    const tg = wallTarget(wl);
+    let b = false; for (let i = 0; i < n; i++) b = spring(wl.s, 'h', tg, h, SP.wall) || b;
+    if (b || wl.mesh.scale.y !== wl.s.p.h / FULL) { wl.mesh.scale.y = Math.max(0.01, wl.s.p.h / FULL); busy = busy || b; }
+  }
+  return busy;
+}
+let lastT = performance.now(), plannerVisible = true;
+function loop(t) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)); lastT = t;
+  const sr = stage.getBoundingClientRect(), near = sr.width > 0 && sr.bottom > -120 && sr.top < innerHeight + 120;   // 다른 페이지에 있으면(크기 0) 쉰다
+  if (near && !plannerVisible) {
+    needs = true;
+    // 화면 밖에 있는 동안 벽은 움직이지 않았다: 들어올 때 이미 제 높이로 둔다
+    for (const wl of walls) { wl.s.p.h = wallTarget(wl); wl.s.v.h = 0; wl.mesh.scale.y = Math.max(0.01, wl.s.p.h / FULL); }
+  }
+  plannerVisible = near;
+  if (!plannerVisible && !document.fullscreenElement) return;
+  const moved = controls ? controls.update() : false;
+  const anim = animate(dt);
+  if (moved || needs || anim) { draw(); labelR.render(scene, camera); needs = false; }
+}
+
+/* 휠은 페이지 스크롤이 먼저. Ctrl/⌘ + 휠이나 트랙패드 핀치일 때만 확대 */
+let wheelHintT = 0;
+canvas.addEventListener('wheel', e => {
+  if (e.ctrlKey || e.metaKey || document.fullscreenElement) return;
+  e.stopImmediatePropagation();
+  const now = performance.now();
+  if (now - wheelHintT > 4000) { wheelHintT = now; toast(navigator.platform.includes('Mac') ? '확대하려면 ⌘를 누른 채 스크롤하세요' : '확대하려면 Ctrl을 누른 채 스크롤하세요'); }
+}, { passive: true });
+
+/* ---------- 조작: 1:1로 따라오고, 놓으면 칸으로 스프링 ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitV = new THREE.Vector3();
+function setRay(e) { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
+function pick() {
+  for (const h of ray.intersectObjects(itemsG.children, true)) {
+    if (!h.object.visible || h.object.userData.rib) continue;
+    let o = h.object; while (o && !o.userData.uid) o = o.parent;
+    if (o) return o.userData.uid;
+  }
+  return null;
+}
+const floorHit = () => (ray.ray.intersectPlane(floorPlane, hitV) ? hitV : null);
+let drag = null, down = null, hoverEv = null;
+
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || loading) return;
+  setRay(e); const id = pick();
+  down = { x: e.clientX, y: e.clientY, id, sy: e.clientY, touch: e.pointerType === 'touch' };
+  if (!id) return;
+  const p = floorHit(), o = objs.get(id);
+  drag = { id, ox: p ? p.x - o.s.p.x : 0, oz: p ? p.z - o.s.p.z : 0, moved: false, t: performance.now() };
+  o.held = { x: o.s.p.x, z: o.s.p.z }; o.s.v.x = o.s.v.z = 0;
+  controls.enabled = false; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
+  if (selected !== id) { selected = id; sync(); } else needs = true;
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) {
+    if (down && down.touch && !down.id && e.isPrimary) { scrollBy(0, down.sy - e.clientY); down.sy = e.clientY; return; }
+    if (e.pointerType === 'mouse' && !e.buttons && !loading) {
+      if (!hoverEv) requestAnimationFrame(() => { setRay(hoverEv); canvas.style.cursor = pick() ? 'grab' : ''; hoverEv = null; });
+      hoverEv = e;
+    }
+    return;
+  }
+  setRay(e); const p = floorHit(), it = find(drag.id), o = objs.get(drag.id); if (!p || !it || !o) return;
+  const r0 = rectOf(it), hw = (r0.x1 - r0.x0) / 2, hd = (r0.z1 - r0.z0) / 2, slack = it.k === 'm' ? CELL : 0.4;
+  const cx = rubber(p.x - drag.ox, hw - slack, state.room.w - hw + slack), cz = rubber(p.z - drag.oz, hd - slack, state.room.d - hd + slack);
+  const now = performance.now(), dts = Math.max(0.008, (now - drag.t) / 1000); drag.t = now;
+  o.s.v.x = o.s.v.x * 0.4 + ((cx - o.held.x) / dts) * 0.6; o.s.v.z = o.s.v.z * 0.4 + ((cz - o.held.z) / dts) * 0.6;
+  o.held.x = cx; o.held.z = cz;
+  if (it.k === 'm') {
+    const { w, d } = cellsOf(it), cw = Math.ceil(state.room.w / CELL - 1e-6), cd = Math.ceil(state.room.d / CELL - 1e-6);
+    const gx = Math.min(cw - w + 1, Math.max(-1, Math.round(cx / CELL - w / 2))), gz = Math.min(cd - d + 1, Math.max(-1, Math.round(cz / CELL - d / 2)));
+    if (gx !== it.gx || gz !== it.gz) { it.gx = gx; it.gz = gz; drag.moved = true; sync(); }
+  } else {
+    const x = +Math.min(state.room.w + 0.4, Math.max(-0.4, Math.round(cx / 0.05) * 0.05)).toFixed(2);
+    const z = +Math.min(state.room.d + 0.4, Math.max(-0.4, Math.round(cz / 0.05) * 0.05)).toFixed(2);
+    if (x !== it.x || z !== it.z) { it.x = x; it.z = z; drag.moved = true; sync(); }
+  }
+  needs = true;
+});
+function endPointer(e) {
+  if (drag) {
+    const o = objs.get(drag.id);
+    if (o) { o.held = null; if (performance.now() - drag.t > 80) { o.s.v.x = 0; o.s.v.z = 0; } }
+    controls.enabled = true; canvas.style.cursor = 'grab'; if (drag.moved) commit(); drag = null; needs = true;
+  } else if (down && !down.id && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && selected) { selected = null; sync(); }
+  down = null;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+document.addEventListener('pointerdown', e => { appActive = !!e.target.closest('#app'); }, true);
+document.addEventListener('focusin', e => { appActive = !!e.target.closest('#app'); });
+
+function addModule(id, color) {
+  const s = freeSpot(id, 0), it = { uid: newId(), k: 'm', id, gx: s.gx, gz: s.gz, r: s.r, c: color || curColor };
+  state.items.push(it); selected = it.uid; dropIds.add(it.uid); commit();
+  toast(s.ok ? `${MOD[id].name}${josa(MOD[id].name, '을', '를')} 벽 쪽 빈 자리에 놓았어요. 평면에서 끌어 옮길 수 있어요.` : '빈 자리가 없어 겹친 채로 놓았어요. 평면에서 끌어 옮겨 주세요.');
+}
+function addFurn(id) {
+  const p = freeSpotFurn(id), it = { uid: newId(), k: 'f', id, ...p };
+  state.items.push(it); selected = it.uid; dropIds.add(it.uid); commit();
+}
+function rotateSel() {
+  const it = find(selected); if (!it) return;
+  if (it.k === 'm') {
+    const a = cellsOf(it), cx = it.gx + a.w / 2, cz = it.gz + a.d / 2;
+    it.r = (it.r + 1) % 4; const b = cellsOf(it), rnd = it.r % 2 ? Math.floor : Math.ceil;
+    it.gx = rnd(cx - b.w / 2); it.gz = rnd(cz - b.d / 2);
+  } else it.r = (it.r + 1) % 4;
+  commit();
+}
+function dupSel() {
+  const it = find(selected); if (!it) return;
+  const c = { ...it, uid: newId() };
+  if (c.k === 'm') { const s = freeSpot(c.id, c.r); c.gx = s.gx; c.gz = s.gz; c.r = s.r; }
+  else { c.x = +(c.x + 0.3).toFixed(2); c.z = +(c.z + 0.3).toFixed(2); }
+  state.items.push(c); selected = c.uid; dropIds.add(c.uid); commit();
+}
+function delSel() { if (!selected) return; state.items = state.items.filter(i => i.uid !== selected); selected = null; commit(); }
+function nudge(key) {
+  const it = find(selected); if (!it) return;
+  const [dx, dz] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key];
+  if (it.k === 'm') { it.gx += dx; it.gz += dz; } else { it.x = +(it.x + dx * 0.1).toFixed(2); it.z = +(it.z + dz * 0.1).toFixed(2); }
+  commit();
+}
+function setRoom(w, d, name) {
+  state.room = { name: name || '직접 입력', w: +Math.min(15, Math.max(1.8, w)).toFixed(2), d: +Math.min(15, Math.max(1.8, d)).toFixed(2) };
+  commit();
+}
+
+/* 기록 */
+const hist = []; let hi = -1;
+function save(s) { try { localStorage.setItem(STORE, s); } catch (e) { /* 저장 불가 환경 */ } }
+function commit() {
+  const s = JSON.stringify(state);
+  if (hist[hi] !== s) { hist.splice(hi + 1); hist.push(s); if (hist.length > 120) hist.shift(); hi = hist.length - 1; save(s); }
+  sync(); refreshPanels();
+}
+function restore(s) { state = JSON.parse(s); if (selected && !find(selected)) selected = null; save(s); sync(); refreshPanels(); }
+function undo() { if (hi > 0) { hi--; restore(hist[hi]); toast('되돌렸어요'); } }
+function redo() { if (hi < hist.length - 1) { hi++; restore(hist[hi]); } }
+
+window.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if ($('#dlg').open || !appActive) return;
+  const k = e.key, mod = e.ctrlKey || e.metaKey;
+  if (mod && k.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (mod && k.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  if (palDrag && palDrag.moved) {
+    if (k === 'r' || k === 'R' || k === 'ㄱ') { e.preventDefault(); toolR = (toolR + 1) % 2; if (palDrag.p) { ghost = ghostAt(palDrag.p, toolR); renderPlan(); } }
+    else if (k === 'Escape') endPalDrag(null, true);
+    return;
+  }
+  if (!selected) return;
+  if (k === 'r' || k === 'R' || k === 'ㄱ') rotateSel();
+  else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); delSel(); }
+  else if (mod && k.toLowerCase() === 'd') { e.preventDefault(); dupSel(); }
+  else if (k === 'Escape') { selected = null; sync(); }
+  else if (k.startsWith('Arrow')) { e.preventDefault(); nudge(k); }
+});
+
+/* ---------- 화면 UI ---------- */
+let toastT = 0;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2400); }
+
+function stats() {
+  const mods = state.items.filter(i => i.k === 'm');
+  const area = mods.reduce((s, i) => s + MOD[i.id].L * MOD[i.id].W / 1e6, 0);
+  const vol = mods.reduce((s, i) => s + MOD[i.id].vol, 0);
+  return { mods, area, vol, floor: state.room.w * state.room.d };
+}
+function renderStats(bad) {
+  const s = stats(), pct = Math.round(s.area / s.floor * 100);
+  $('#stats').innerHTML = `<span>모듈<b>${s.mods.length}</b></span><span>나비키<b>${keyList.length}</b></span><span>바닥<b>${fmt(s.area)}㎡</b> ${pct}%</span>` +
+    (bad.size ? `<span class="bad">겹침·벽 밖 ${bad.size}</span>` : '');
+}
+let selSig = '';
+function renderSelCard(bad) {
+  const card = $('#selCard'), it = selected && find(selected);
+  const sig = it ? [it.uid, it.id, it.c, bad.has(it.uid), thumbs[it.id] ? 1 : 0].join('|') : '';
+  if (sig === selSig) return; selSig = sig;
+  if (!it) { card.hidden = true; card.innerHTML = ''; return; }
+  let h = '';
+  const warn = bad.has(it.uid) ? '<small class="bad">겹침 또는 벽 밖</small>' : '';
+  if (it.k === 'm') {
+    const m = MOD[it.id], e = entryOf(it.id), fam = e.ids.length > 1;
+    h = `${thumbs[it.id] ? `<img src="${thumbs[it.id]}" alt="">` : ''}<div class="t"><b>${esc(fam ? e.name : m.name)}</b><small>${m.L} × ${m.W} × ${m.H} mm</small>${warn}</div>${fam ? sizeSeg(e, it.id, 'data-resize') : ''}
+      <div class="swatches">${COLORS.map(c => `<button type="button" class="sw" data-recolor="${c.id}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}" aria-pressed="${c.id === it.c}"></button>`).join('')}</div>`;
+  } else {
+    const f = FUR[it.id];
+    h = `<div class="t"><b>${esc(f.name)}</b><small>${f.h ? `${f.w} × ${f.d} × ${f.h} mm` : `${f.w} × ${f.d} mm`}</small>${warn}</div>`;
+  }
+  h += `<div class="acts"><button type="button" class="icon" data-act="rot" aria-label="회전 (R)" title="회전 (R)"><svg><use href="#i-rot"/></svg></button>
+    <button type="button" class="icon" data-act="dup" aria-label="복제" title="복제"><svg><use href="#i-copy"/></svg></button>
+    <button type="button" class="icon" data-act="del" aria-label="삭제" title="삭제 (Delete)"><svg><use href="#i-del"/></svg></button></div>`;
+  card.innerHTML = h; card.hidden = false;
+}
+$('#selCard').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const it = find(selected); if (!it) return;
+  if (b.dataset.resize) { if (it.id !== b.dataset.resize) { it.id = b.dataset.resize; famPick[entryOf(it.id).key] = it.id; commit(); renderPalette(); } }
+  else if (b.dataset.recolor) { it.c = b.dataset.recolor; curColor = it.c; commit(); renderCurColors(); }
+  else if (b.dataset.act === 'rot') rotateSel();
+  else if (b.dataset.act === 'dup') dupSel();
+  else if (b.dataset.act === 'del') delSel();
+});
+
+// 탭
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  $$('.tab-body').forEach(b => { b.hidden = b.dataset.body !== t.dataset.tab; });
+}));
+
+// 모듈 탭
+const thumbs = {}, pictos = {};
+let modGroup = 'all';
+function renderCurColors() {
+  $('#curColors').innerHTML = COLORS.map(c => `<button type="button" class="sw" data-c="${c.id}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}" aria-pressed="${c.id === curColor}"></button>`).join('');
+}
+$('#curColors').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; curColor = b.dataset.c; renderCurColors(); });
+const GROUP_HUE = { pass: 'var(--c-blue)', rest: 'var(--c-green)', climb: 'var(--c-orange)', hide: 'var(--c-lilac)' };
+const chipsHtml = (cur) => GROUPS.map(g => `<button type="button" class="chip" data-g="${g.id}" aria-pressed="${g.id === cur}">${GROUP_HUE[g.id] ? `<i class="dot" style="background:${GROUP_HUE[g.id]}"></i>` : ''}${g.name}</button>`).join('');
+const thumbHtml = (id, alt) => thumbs[id] ? `<img src="${thumbs[id]}" alt="${esc(alt)}">` : `<div class="ph" aria-hidden="true"></div>`;
+
+// 크기만 다른 모듈(family)은 한 줄로 묶고, 안에서 크기를 고른다 (USM 구성기의 높이 고르기처럼)
+const ENTRIES = [];
+for (const m of MODULES) {
+  if (m.family) {
+    let e = ENTRIES.find(x => x.key === m.family);
+    if (!e) ENTRIES.push(e = { key: m.family, name: m.family, group: m.group, ids: [] });
+    e.ids.push(m.id);
+  } else ENTRIES.push({ key: m.id, name: m.name, group: m.group, ids: [m.id] });
+}
+for (const e of ENTRIES) e.ids.sort((a, b) => MOD[a].H - MOD[b].H);
+const entryOf = id => ENTRIES.find(e => e.ids.includes(id));
+const famPick = {};
+const pickOf = e => famPick[e.key] || e.ids[e.ids.length > 1 ? 1 : 0];
+function sizeSeg(e, cur, attr) {
+  return `<div class="size-seg" role="group" aria-label="${esc(e.name)} 크기">${e.ids.map(id => `<button type="button" ${attr}="${id}" aria-pressed="${id === cur}" aria-label="${MOD[id].size}, 높이 ${MOD[id].H}mm">${MOD[id].size}<small>H ${MOD[id].H}</small></button>`).join('')}</div>`;
+}
+// 목록에서 끌어 오는 중인 모듈 (tool)과 그 방향, 평면 위 미리보기 (ghost)
+let tool = null, toolR = 0, ghost = null;
+function renderPalette() {
+  let h = '';
+  for (const g of GROUPS.filter(g => g.id !== 'all')) {
+    h += `<p class="pal-group"><i class="dot" style="background:${GROUP_HUE[g.id]}"></i>${g.name}</p>`;
+    for (const e of ENTRIES.filter(x => x.group === g.id)) {
+      const id = pickOf(e), m = MOD[id], on = !!tool && e.ids.includes(tool.id), fam = e.ids.length > 1;
+      const dims = fam ? `${m.L} × ${m.W} · H ${MOD[e.ids[0]].H}~${MOD[e.ids.at(-1)].H}` : `${m.L} × ${m.W} · H ${m.H}`;
+      h += `<div class="pal${on ? ' on' : ''}${fam ? ' fam' : ''}"><button type="button" class="pal-main" data-tool="${id}" aria-pressed="${on}" title="${esc(e.name)} ${dims}">${thumbHtml(id, '')}<span><b>${esc(e.name)}</b><small>${dims}</small></span></button>${fam ? sizeSeg(e, id, 'data-size') : ''}</div>`;
+    }
+  }
+  $('#palette').innerHTML = h;
+}
+$('#palette').addEventListener('click', e => {
+  if (palJustDropped) { palJustDropped = false; return; }
+  const s = e.target.closest('[data-size]');
+  if (s) { famPick[entryOf(s.dataset.size).key] = s.dataset.size; renderPalette(); renderCatalog(); return; }
+  const b = e.target.closest('[data-tool]'); if (!b || loading) return;
+  addModule(b.dataset.tool);
+});
+// 끌어 놓기: 목록에서 평면 위로 끌어 오면 놓일 칸이 미리 보이고, 놓으면 그 칸에 놓인다
+let palDrag = null, palJustDropped = false;
+$('#palette').addEventListener('dragstart', e => e.preventDefault());
+const dragChip = document.createElement('div'); dragChip.className = 'drag-chip'; dragChip.hidden = true; document.body.append(dragChip);
+$('#palette').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-tool]'); if (!b || e.button !== 0 || loading || e.pointerType === 'touch') return;
+  palDrag = { id: b.dataset.tool, sx: e.clientX, sy: e.clientY, moved: false, p: null };
+});
+addEventListener('pointermove', e => {
+  if (!palDrag) return;
+  if (!palDrag.moved) {
+    if (Math.hypot(e.clientX - palDrag.sx, e.clientY - palDrag.sy) < 8) return;
+    palDrag.moved = true; tool = { id: palDrag.id }; toolR = 0; appActive = true;
+    dragChip.innerHTML = thumbs[palDrag.id] ? `<img src="${thumbs[palDrag.id]}" alt="">` : ''; dragChip.hidden = false;
+    document.documentElement.classList.add('dragging');
+  }
+  dragChip.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  const b = planEl.getBoundingClientRect(), over = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+  palDrag.p = over ? planPt(e) : null;
+  const g = palDrag.p ? ghostAt(palDrag.p, toolR) : null;
+  dragChip.classList.toggle('over', !!g);
+  if (JSON.stringify(g) !== JSON.stringify(ghost)) { ghost = g; renderPlan(); }
+});
+function endPalDrag(e, cancel) {
+  if (!palDrag) return;
+  const was = palDrag; palDrag = null;
+  if (!was.moved) return;
+  palJustDropped = true; setTimeout(() => { palJustDropped = false; }, 0);
+  dragChip.hidden = true; document.documentElement.classList.remove('dragging');
+  const g = ghost; ghost = null; tool = null;
+  if (!cancel && g) {
+    if (g.ok) { const it = { uid: newId(), k: 'm', id: g.id, gx: g.gx, gz: g.gz, r: g.r, c: curColor }; state.items.push(it); selected = it.uid; dropIds.add(it.uid); commit(); return; }
+    toast('그 칸에는 자리가 모자라요. 빈 칸에 놓거나, 끄는 동안 R 키로 방향을 바꿔 보세요.');
+  }
+  renderPlan();
+}
+addEventListener('pointerup', e => endPalDrag(e, false));
+addEventListener('pointercancel', e => endPalDrag(e, true));
+
+// 조합 탭
+function comboSvg(c, cs = 16) {
+  let s = `<svg viewBox="-1 -1 ${c.w * cs + 2} ${c.d * cs + 2}" role="img" aria-label="${esc(c.name)} 배치도">`;
+  for (const t of c.items) for (let i = 0; i < lenCells(MOD[t.m]); i++) {
+    const x = (t.gx + (t.r % 2 ? 0 : i)) * cs, z = (t.gz + (t.r % 2 ? i : 0)) * cs;
+    s += `<rect x="${x + 0.7}" y="${z + 0.7}" width="${cs - 1.4}" height="${cs - 1.4}" rx="2" fill="${COL[t.c].hex}"/>`;
+  }
+  return s + '</svg>';
+}
+$('#comboList').innerHTML = COMBOS.map(c => `<button type="button" class="combo" data-combo="${c.id}">${comboSvg(c)}<span><b>${c.name}</b><p>${c.desc} 모듈 ${c.items.length}개, ${fmt(c.w * CELL)} × ${fmt(c.d * CELL)} m</p></span></button>`).join('');
+$('#comboList').addEventListener('click', e => {
+  const b = e.target.closest('[data-combo]'); if (!b || loading) return;
+  const r = comboItems(b.dataset.combo, null, state.room);
+  state.items = state.items.filter(i => i.k !== 'm').concat(r.items); selected = null; dropAll = true; commit();
+  toast(r.tight ? '공간보다 조합이 커서 일부가 벽 밖으로 나갔어요.' : `${COMBOS.find(c => c.id === b.dataset.combo).name} 배치를 놓았어요`);
+});
+$('#clearMods').addEventListener('click', () => { state.items = state.items.filter(i => i.k !== 'm'); selected = null; commit(); });
+
+// 공간 탭
+$('#furnList').innerHTML = FURNITURE.map(f => `<button type="button" class="chip furn" data-furn="${f.id}">${f.name}</button>`).join('');
+$('#furnList').addEventListener('click', e => { const b = e.target.closest('[data-furn]'); if (b && !loading) addFurn(b.dataset.furn); });
+$('#clearFurn').addEventListener('click', () => { state.items = state.items.filter(i => i.k !== 'f' || isPerson(i)); selected = null; commit(); });
+for (const [id, key] of [['#roomW', 'w'], ['#roomD', 'd']]) $(id).addEventListener('change', e => {
+  const v = parseFloat(e.target.value) / 100; if (!(v > 0)) { refreshPanels(); return; }
+  setRoom(key === 'w' ? v : state.room.w, key === 'd' ? v : state.room.d);
+});
+
+// 구성표
+function bomRows() {
+  const map = new Map();
+  for (const i of state.items) if (i.k === 'm') { const k = i.id + '|' + i.c; map.set(k, (map.get(k) || 0) + 1); }
+  return [...map.entries()].sort().map(([k, n]) => { const [id, c] = k.split('|'); return { m: MOD[id], c: COL[c], n }; });
+}
+function furnCounts() {
+  const map = new Map(); for (const i of state.items) if (i.k === 'f' && !isPerson(i)) map.set(i.id, (map.get(i.id) || 0) + 1);
+  return [...map.entries()].map(([id, n]) => FUR[id].name + (n > 1 ? ` ${n}` : ''));
+}
+function bomHtml() {
+  const s = stats(), rows = bomRows();
+  if (!rows.length) return '<p class="note">아직 놓인 모듈이 없어요.</p>';
+  return `<div class="bom"><table><tbody>${rows.map(r => `<tr><td><span class="dot" style="background:${r.c.hex}"></span>${r.m.no} ${esc(r.m.name)}<span class="muted">${r.c.name}, ${r.m.L} × ${r.m.W} × ${r.m.H}</span></td><td>${r.n}개</td></tr>`).join('')}
+    <tr><td>나비키<span class="muted">${KEY.L} × ${KEY.W} × ${KEY.H}</span></td><td>${keyList.length}개</td></tr>
+    <tr class="sum"><td>모듈 합계</td><td>${s.mods.length}개</td></tr></tbody></table>
+    <p class="note" style="margin-top:8px">바닥 점유 ${fmt(s.area)}㎡ (공간 ${fmt(s.floor)}㎡의 ${Math.round(s.area / s.floor * 100)}%), 펠트 쉘 부피 합계 ${fmt(s.vol, 1)}L</p></div>`;
+}
+function bomText() {
+  const s = stats(), rows = bomRows(), f = furnCounts();
+  return [`[PLAYCE 배치 구성표]`, `공간: ${state.room.name} ${fmt(state.room.w)} × ${fmt(state.room.d)} m (${fmt(s.floor)}㎡)`, '',
+    ...rows.map(r => `- ${r.m.no} ${r.m.name} (${r.m.L}×${r.m.W}×${r.m.H}mm), ${r.c.name} × ${r.n}`),
+    `- 나비키 (${KEY.L}×${KEY.W}×${KEY.H}mm) × ${keyList.length}`, '',
+    `모듈 ${s.mods.length}개, 바닥 점유 ${fmt(s.area)}㎡ (${Math.round(s.area / s.floor * 100)}%)`, f.length ? `기존 가구: ${f.join(', ')}` : ''].join('\n').trim();
+}
+const CODE_PREFIX = 'PLAYCE1:';
+function layoutCode() {
+  const plain = { room: state.room, items: state.items.map(({ uid, ...r }) => r) };
+  return CODE_PREFIX + btoa(unescape(encodeURIComponent(JSON.stringify(plain))));
+}
+function copyText(text, okMsg) {
+  const fallback = () => openDialog('복사하기', `<p class="note">아래 내용을 선택해 복사해 주세요.</p><textarea readonly>${esc(text)}</textarea>`, [{ t: '닫기' }]);
+  if (!navigator.clipboard) return fallback();
+  navigator.clipboard.writeText(text).then(() => toast(okMsg), fallback);
+}
+$('#openBom').addEventListener('click', () => openDialog('배치 구성표', `${bomHtml()}<p class="note">견적 문의에 그대로 붙여 넣을 수 있어요. 배치 코드로는 다른 기기에서 같은 배치를 엽니다.</p>`,
+  [{ t: '닫기' }, { t: '구성표 복사', primary: true, onClick: () => { copyText(bomText(), '구성표를 복사했어요'); } }]));
+$('#copyCode').addEventListener('click', () => copyText(layoutCode(), '배치 코드를 복사했어요'));
+$('#openImport').addEventListener('click', () => {
+  openDialog('배치 코드 불러오기', `<p class="note">복사해 둔 배치 코드(PLAYCE1:로 시작)를 붙여 넣으세요. 지금 배치는 바뀌지만 되돌리기로 돌아올 수 있어요.</p><textarea id="importTxt" aria-label="배치 코드"></textarea><p class="note" id="importErr" style="color:var(--bad)"></p>`,
+    [{ t: '취소' }, { t: '불러오기', primary: true, onClick: () => {
+      try {
+        const raw = $('#importTxt').value.trim().replace(/^(PLAYCE1|MOMO1):/, '');
+        const st = sanitize(JSON.parse(decodeURIComponent(escape(atob(raw)))));
+        if (!st) throw new Error('bad');
+        state = st; selected = null; dropAll = true; commit(); setView(view.mode); toast('배치를 불러왔어요');
+      } catch (err) { $('#importErr').textContent = '코드를 읽을 수 없어요. 처음부터 끝까지 그대로 붙여 넣었는지 확인해 주세요.'; return false; }
+    } }]);
+});
+
+const dlg = $('#dlg');
+function openDialog(title, body, buttons) {
+  $('#dlgTitle').textContent = title; $('#dlgBody').innerHTML = body;
+  const bb = $('#dlgBtns'); bb.innerHTML = '';
+  for (const b of buttons) {
+    const el = document.createElement('button'); el.className = 'btn ' + (b.primary ? 'btn-primary' : 'btn-quiet'); el.textContent = b.t; el.value = 'x';
+    if (b.onClick) el.addEventListener('click', ev => { if (b.onClick() === false) ev.preventDefault(); });
+    bb.appendChild(el);
+  }
+  dlg.showModal();
+}
+
+function refreshPanels() {
+  const { w, d, name } = state.room;
+  if (document.activeElement !== $('#roomW')) $('#roomW').value = Math.round(w * 100);
+  if (document.activeElement !== $('#roomD')) $('#roomD').value = Math.round(d * 100);
+  if (!roomDirty) syncRoomStep(w, d);
+  const preset = ROOMS.find(r => r.w === w && r.d === d);
+  $$('#spaceBar [data-room]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.room === preset?.id)));
+  const cw = Math.floor(w / CELL + 1e-6), cd = Math.floor(d / CELL + 1e-6);
+  $('#roomInfo').textContent = `${name}${preset ? `, ${preset.note}` : ''}`;
+  $('#planInfo').textContent = `${fmt(w)} × ${fmt(d)} m, 600 그리드 ${cw} × ${cd}칸${w - cw * CELL > 0.01 || d - cd * CELL > 0.01 ? ', 회색 띠는 한 칸이 안 되는 벽 쪽 여유' : ''}`;
+  $('#undoBtn').disabled = hi <= 0; $('#redoBtn').disabled = hi >= hist.length - 1;
+  $('[data-tog=people]').setAttribute('aria-pressed', String(state.items.some(isPerson)));
+}
+
+// 보기 / 토글
+$$('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$$('[data-tog]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.tog;
+  if (k === 'people') {
+    if (state.items.some(isPerson)) state.items = state.items.filter(i => !isPerson(i));
+    else { const pr = peoplePair(state.items, state.room, state.room.w / 2 - 0.25, state.room.d / 2); pr.forEach(i => dropIds.add(i.uid)); state.items.push(...pr); toast('성인(170cm)과 아이(105cm)를 함께 세웠어요'); }
+    if (selected && !find(selected)) selected = null;
+    commit(); return;
+  }
+  view[k] = !view[k]; b.setAttribute('aria-pressed', String(view[k]));
+  if (k === 'grid' && gridLines) gridLines.visible = view.grid;
+  if (k === 'xray' && gtao) gtao.enabled = !view.xray;
+  if (k === 'xray') for (const o of objs.values()) if (o.mat) { setXray(o.mat); o.obj.traverse(c => { if (c.userData.rib) c.visible = view.xray; }); }
+  sync();
+}));
+$('#undoBtn').addEventListener('click', undo);
+$('#redoBtn').addEventListener('click', redo);
+$('#fullBtn').addEventListener('click', () => {
+  const app = $('#app');
+  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  if (!app.requestFullscreen) { toast('이 화면에서는 크게 보기를 쓸 수 없어요'); return; }
+  app.requestFullscreen().catch(() => toast('이 화면에서는 크게 보기를 쓸 수 없어요'));
+});
+$('#shotBtn').addEventListener('click', () => {
+  if (loading) return;
+  const prev = selected; selected = null; sync();
+  draw(); const url = canvas.toDataURL('image/png');
+  selected = prev; sync();
+  openDialog('배치 이미지', `<img src="${url}" alt="현재 배치를 찍은 이미지"><p class="note">이미지를 길게 누르거나 마우스 오른쪽 버튼으로 저장할 수 있어요.</p>`, [{ t: '닫기', primary: true }]);
+});
+
+/* ---------- 평면: 600 그리드에서 고르고 놓기 (왼쪽), 3D는 오른쪽에서 따라 바뀐다 ---------- */
+const planEl = $('#planSvg'), planBox = $('#planBox');
+let lastBad = new Set(), pd = null;
+const FURN_SHORT = { bed: '침대', shelf: '책장', lowshelf: '낮은 책장', sofa: '소파', desk: '책상', table: '테이블' };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const lightHex = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 > 0.62; };
+const gridCount = () => ({ cw: Math.floor(state.room.w / CELL + 1e-6), cd: Math.floor(state.room.d / CELL + 1e-6) });
+
+function ghostAt(p, r) {
+  if (!p || !tool) return null;
+  const L = lenCells(MOD[tool.id]), w = r % 2 ? 1 : L, d = r % 2 ? L : 1, { cw, cd } = gridCount();
+  const gx = clamp(Math.round(p.x / CELL - w / 2), 0, Math.max(0, cw - w)), gz = clamp(Math.round(p.z / CELL - d / 2), 0, Math.max(0, cd - d));
+  const t = { k: 'm', id: tool.id, gx, gz, r };
+  return { ...t, ok: fits(t) };
+}
+function renderPlan() {
+  const { w, d } = state.room, t = WALL_T, { cw, cd } = gridCount();
+  const L = -0.62, T = -0.56, VW = w - L + 0.24, VH = d - T + 0.24;
+  const bw = planBox.clientWidth, bh = planBox.clientHeight;
+  const ppm = bw && bh ? Math.min(bw / VW, bh / VH) : 120, px = n => +(n / ppm).toFixed(4);
+  const fs = px(12.5), cellPx = CELL * ppm;
+  let s = `<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="${px(6)}" height="${px(6)}" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${px(6)}" stroke="rgba(29,29,27,.3)" stroke-width="${px(1)}"/></pattern></defs>`;
+  s += `<rect class="pl-floor" x="0" y="0" width="${w}" height="${d}"/>`;
+  if (w - cw * CELL > 0.01) s += `<rect class="pl-spare" x="${cw * CELL}" y="0" width="${w - cw * CELL}" height="${d}"/>`;
+  if (d - cd * CELL > 0.01) s += `<rect class="pl-spare" x="0" y="${cd * CELL}" width="${cw * CELL}" height="${d - cd * CELL}"/>`;
+  let gp = '';
+  for (let i = 1; i * CELL < w - 1e-6; i++) gp += `M${+(i * CELL).toFixed(3)} 0V${d}`;
+  for (let j = 1; j * CELL < d - 1e-6; j++) gp += `M0 ${+(j * CELL).toFixed(3)}H${w}`;
+  s += `<path class="pl-grid" d="${gp}"/>`;
+  const label = (x, y, txt, cls = '') => `<text class="pl-t ${cls}" x="${x}" y="${y}" font-size="${fs}" text-anchor="middle" dominant-baseline="central">${esc(txt)}</text>`;
+  const sel = it => it.uid === selected, bad = it => lastBad.has(it.uid);
+  // 가구: 빗금 = 모듈을 놓을 수 없는 자리
+  for (const it of state.items) {
+    if (it.k !== 'f' || isPerson(it)) continue;
+    const cls = `pl-item pl-furn${sel(it) ? ' sel' : ''}${bad(it) ? ' bad' : ''}`;
+    if (it.id === 'door') {
+      s += `<g class="${cls}" data-uid="${it.uid}"><g transform="translate(${it.x} ${it.z}) rotate(${it.r * 90})"><path class="pl-door" d="M-0.45 -0.45 L0.45 -0.45 A0.9 0.9 0 0 1 -0.45 0.45 Z"/><path class="pl-leaf" d="M-0.45 -0.45 V0.45"/></g>${label(it.x, it.z, '문', 'sub')}</g>`;
+      continue;
+    }
+    const r = rectOf(it);
+    s += `<g class="${cls}" data-uid="${it.uid}"><rect x="${r.x0}" y="${r.z0}" width="${+(r.x1 - r.x0).toFixed(3)}" height="${+(r.z1 - r.z0).toFixed(3)}" fill="url(#hatch)"/>${label((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2, FURN_SHORT[it.id] || FUR[it.id].name, 'sub')}</g>`;
+  }
+  // 모듈: 펠트 색 면, 칸 경계, 이름
+  for (const it of state.items) {
+    if (it.k !== 'm') continue;
+    const r = rectOf(it), m = MOD[it.id], e = entryOf(it.id), hex = COL[it.c].hex, ins = 0.012;
+    let g = `<g class="pl-item pl-mod${sel(it) ? ' sel' : ''}${bad(it) ? ' bad' : ''}" data-uid="${it.uid}"><rect x="${r.x0 + ins}" y="${r.z0 + ins}" width="${+(r.x1 - r.x0 - 2 * ins).toFixed(3)}" height="${+(r.z1 - r.z0 - 2 * ins).toFixed(3)}" rx="${px(5)}" fill="${hex}"/>`;
+    let cp = '';
+    for (let k = 1; k < lenCells(m); k++) cp += it.r % 2 ? `M${r.x0 + 0.06} ${r.z0 + k * CELL}H${r.x1 - 0.06}` : `M${r.x0 + k * CELL} ${r.z0 + 0.06}V${r.z1 - 0.06}`;
+    if (cp) g += `<path class="pl-cell" d="${cp}"/>`;
+    const name = e.ids.length > 1 ? `${e.name} ${m.size}` : m.name;
+    const vert = it.r % 2 === 1, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
+    const fitsName = cellPx >= 20 && lenCells(m) * cellPx >= [...name].length * 12.5 + 14;
+    const txt = fitsName ? name : (e.ids.length > 1 ? m.size : String(m.no));
+    if (cellPx >= 14) g += `<text class="pl-t on-mod${lightHex(hex) ? '' : ' inv'}" x="${cx}" y="${cz}" font-size="${fs}" text-anchor="middle" dominant-baseline="central"${vert && fitsName ? ` transform="rotate(-90 ${cx} ${cz})"` : ''}>${esc(txt)}</text>`;
+    g += '</g>';
+    s += g;
+  }
+  // 나비키: 마주 본 홈에 들어간 키
+  if (view.keys) for (const k of keyList) {
+    const a = 0.085, b = 0.07, c = 0.03;
+    const pts = k.ax === 'x' ? [[-a, -b], [0, -c], [a, -b], [a, b], [0, c], [-a, b]] : [[-b, -a], [-c, 0], [-b, a], [b, a], [c, 0], [b, -a]];
+    s += `<polygon class="pl-key" points="${pts.map(([x, z]) => `${+(k.x + x).toFixed(3)},${+(k.z + z).toFixed(3)}`).join(' ')}"/>`;
+  }
+  // 사람
+  for (const it of state.items) {
+    if (!isPerson(it)) continue;
+    const rr = it.id === 'adult' ? 0.17 : 0.12;
+    s += `<g class="pl-item pl-person ${it.id}${sel(it) ? ' sel' : ''}" data-uid="${it.uid}"><circle cx="${it.x}" cy="${it.z}" r="${rr}"/>${label(it.x, it.z + rr + px(10), it.id === 'adult' ? '성인' : '아이', 'sub')}</g>`;
+  }
+  // 고른 모듈이 놓일 자리
+  if (tool && ghost) {
+    const r = rectOf(ghost);
+    s += `<rect class="pl-ghost${ghost.ok ? '' : ' no'}" x="${r.x0 + 0.012}" y="${r.z0 + 0.012}" width="${+(r.x1 - r.x0 - 0.024).toFixed(3)}" height="${+(r.z1 - r.z0 - 0.024).toFixed(3)}" rx="${px(5)}" fill="${COL[curColor].hex}"/>`;
+  }
+  // 벽과 치수
+  s += `<rect class="pl-wall" x="${-t / 2}" y="${-t / 2}" width="${w + t}" height="${d + t}" stroke-width="${t}"/>`;
+  const dy = -t - px(16), dx = -t - px(16), tk = px(4);
+  s += `<path class="pl-dim" d="M0 ${dy}H${w}M0 ${dy - tk}V${dy + tk}M${w} ${dy - tk}V${dy + tk}M${dx} 0V${d}M${dx - tk} 0H${dx + tk}M${dx - tk} ${d}H${dx + tk}"/>`;
+  s += `<text class="pl-t dim" x="${w / 2}" y="${dy - px(9)}" font-size="${fs}" text-anchor="middle">${fmt(w)} m</text>`;
+  s += `<text class="pl-t dim" x="${dx - px(9)}" y="${d / 2}" font-size="${fs}" text-anchor="middle" transform="rotate(-90 ${dx - px(9)} ${d / 2})">${fmt(d)} m</text>`;
+  planEl.setAttribute('viewBox', `${L} ${T} ${+VW.toFixed(3)} ${+VH.toFixed(3)}`);
+  planEl.innerHTML = s;
+  planEl.classList.toggle('placing', !!tool);
+}
+new ResizeObserver(() => renderPlan()).observe(planBox);
+
+function planPt(e) {
+  const m = planEl.getScreenCTM(); if (!m) return null;
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  return { x: p.x, z: p.y };
+}
+planEl.addEventListener('pointerdown', e => {
+  if (loading || e.button !== 0) return;
+  const p = planPt(e); if (!p) return;
+  planEl.focus({ preventScroll: true });
+  const hit = e.target.closest('[data-uid]'), it = hit && find(hit.dataset.uid);
+  if (it) {
+    const c = targetOf(it);
+    pd = { uid: it.uid, ox: p.x - c.x, oz: p.z - c.z, moved: false, wasSel: selected === it.uid, sx: e.clientX, sy: e.clientY };
+    planEl.setPointerCapture(e.pointerId);
+    if (selected !== it.uid) { selected = it.uid; sync(); }
+    return;
+  }
+  if (selected) { selected = null; sync(); }
+});
+planEl.addEventListener('pointermove', e => {
+  const p = planPt(e); if (!p) return;
+  if (pd) {
+    if (!pd.moved && Math.hypot(e.clientX - pd.sx, e.clientY - pd.sy) < 4) return;
+    pd.moved = true;
+    const it = find(pd.uid); if (!it) return;
+    const cx = p.x - pd.ox, cz = p.z - pd.oz;
+    if (it.k === 'm') {
+      const { w, d } = cellsOf(it), { cw, cd } = gridCount();
+      const gx = clamp(Math.round(cx / CELL - w / 2), 0, Math.max(0, cw - w)), gz = clamp(Math.round(cz / CELL - d / 2), 0, Math.max(0, cd - d));
+      if (gx !== it.gx || gz !== it.gz) { it.gx = gx; it.gz = gz; sync(); }
+    } else {
+      const r = rectOf(it), hw = (r.x1 - r.x0) / 2, hd = (r.z1 - r.z0) / 2;
+      const x = +clamp(Math.round(cx / 0.05) * 0.05, hw, Math.max(hw, state.room.w - hw)).toFixed(2), z = +clamp(Math.round(cz / 0.05) * 0.05, hd, Math.max(hd, state.room.d - hd)).toFixed(2);
+      if (x !== it.x || z !== it.z) { it.x = x; it.z = z; sync(); }
+    }
+    return;
+  }
+});
+function endPlanPointer() {
+  if (!pd) return;
+  const it = find(pd.uid), { moved, wasSel } = pd; pd = null;
+  if (!it) return;
+  if (moved) commit(); else if (wasSel) rotateSel();
+}
+planEl.addEventListener('pointerup', endPlanPointer);
+planEl.addEventListener('pointercancel', endPlanPointer);
+planEl.addEventListener('pointerleave', () => { if (ghost && !pd && !palDrag) { ghost = null; renderPlan(); } });
+planEl.addEventListener('contextmenu', e => {
+  const hit = e.target.closest('[data-uid]'); if (!hit) return;
+  e.preventDefault();
+  state.items = state.items.filter(i => i.uid !== hit.dataset.uid);
+  if (selected === hit.dataset.uid) selected = null;
+  commit();
+});
+
+/* ---------- 아래 섹션 ---------- */
+// 첫 화면에 4개, 둘째 화면에 8개 (섹션 두 화면). 모듈은 흰 바탕에 그대로 (회색 판 없이)
+let catGroup = 'all';
+const groupOf = e => MOD[e.ids[0]].group;
+function renderCatalog() {
+  const cards = ENTRIES.map(e => {
+    const id = pickOf(e), m = MOD[id], fam = e.ids.length > 1, g = groupOf(e);
+    return `<article class="mod spot" data-id="${id}" data-group="${g}"${catGroup !== 'all' && catGroup !== g ? ' hidden' : ''}>
+    <div class="pic">${thumbHtml(id, `${m.name} 모듈 렌더`)}${pictos[id] ? `<img class="picto" src="${pictos[id]}" alt="">` : ''}</div>
+    <div class="bd"><div class="tt"><h3>${esc(fam ? e.name : m.name)}</h3><span class="badge"><i class="dot" style="background:${GROUP_HUE[g]}"></i>${GROUPS.find(x => x.id === g).name}</span></div><p>${esc(fam ? '들어가 숨는 굴. 아이 키에 맞춰 세 가지 높이에서 고릅니다.' : m.desc)}</p>
+      <div class="spec"><span><b>${m.L} × ${m.W} × ${m.H}</b> mm</span><span>${m.ribs ? `리브 ${m.ribs}장` : '리브 없는 쉘'}</span></div>
+      <div class="acts">${fam ? sizeSeg(e, id, 'data-csize') : ''}<button type="button" class="btn btn-line btn-sm" data-place="${id}">플래너에 놓기</button></div></div></article>`;
+  });
+  $('#catalog').innerHTML = cards.join('');
+  $('#catTabs').innerHTML = GROUPS.map(g => `<button type="button" role="tab" class="ctab" data-cg="${g.id}" aria-selected="${g.id === catGroup}" tabindex="${g.id === catGroup ? 0 : -1}">${g.id === 'all' ? '' : `<i class="dot" style="background:${GROUP_HUE[g.id]}"></i>`}${g.name}<small>${g.id === 'all' ? ENTRIES.length : ENTRIES.filter(e => groupOf(e) === g.id).length}</small></button>`).join('');
+}
+// 탭: 누르거나 좌우 화살표로 고른다. 카드를 다시 그리지 않고 숨김만 바꾼다
+function pickGroup(id, focus) {
+  catGroup = id;
+  for (const b of $$('#catTabs .ctab')) { const on = b.dataset.cg === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }
+  for (const c of $$('#catalog .mod')) c.hidden = id !== 'all' && c.dataset.group !== id;
+}
+$('#catTabs').addEventListener('click', e => { const b = e.target.closest('[data-cg]'); if (b) pickGroup(b.dataset.cg); });
+$('#catTabs').addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const ids = GROUPS.map(g => g.id), i = ids.indexOf(catGroup);
+  const j = e.key === 'Home' ? 0 : e.key === 'End' ? ids.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + ids.length) % ids.length;
+  e.preventDefault(); pickGroup(ids[j], true);
+});
+// 히어로 밑 모듈 띠 (Magic UI Marquee): 같은 줄 두 벌이 끝없이 흐른다. 썸네일이 생기면 다시 그린다
+function renderMarquee() {
+  const host = $('#marquee'); if (!host) return;
+  const items = ENTRIES.map(e => {
+    const id = pickOf(e), m = MOD[id];
+    return `<div class="mq-item">${thumbs[id] ? `<img src="${thumbs[id]}" alt="">` : '<span class="mq-ph"></span>'}<span class="mq-t"><b>${esc(e.ids.length > 1 ? e.name : m.name)}</b><small>${m.L} × ${m.W} mm</small></span></div>`;
+  }).join('');
+  host.innerHTML = `<div class="mq-track">${items}</div><div class="mq-track">${items}</div>`;
+}
+$('#modules').addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest('.mod'); logoPicto(c ? c.dataset.id : null); });
+$('#modules').addEventListener('pointerleave', () => logoPicto(null));
+$('#modules').addEventListener('click', e => {
+  const z = e.target.closest('[data-csize]');
+  if (z) { famPick[entryOf(z.dataset.csize).key] = z.dataset.csize; renderCatalog(); renderPalette(); return; }
+  const b = e.target.closest('[data-place]'); if (!b || loading) return;
+  addModule(b.dataset.place, MOD[b.dataset.place].color); goPage('planner');
+});
+
+function planSvg(st) {
+  const { w, d } = st.room, p = 0.3;
+  let s = `<svg viewBox="${-p} ${-p} ${w + 2 * p} ${d + 2 * p}" role="img" aria-label="${esc(st.room.name)} 예시 배치 평면">`;
+  s += `<rect class="p-room" x="0" y="0" width="${w}" height="${d}"/>`;
+  for (let x = CELL; x < w - 1e-6; x += CELL) s += `<line class="p-grid" x1="${x}" y1="0" x2="${x}" y2="${d}"/>`;
+  for (let z = CELL; z < d - 1e-6; z += CELL) s += `<line class="p-grid" x1="0" y1="${z}" x2="${w}" y2="${z}"/>`;
+  for (const it of st.items) {
+    if (it.k === 'm') {
+      for (let i = 0; i < lenCells(MOD[it.id]); i++) {
+        const x = (it.gx + (it.r % 2 ? 0 : i)) * CELL, z = (it.gz + (it.r % 2 ? i : 0)) * CELL;
+        s += `<rect x="${x + 0.02}" y="${z + 0.02}" width="${CELL - 0.04}" height="${CELL - 0.04}" rx="0.04" fill="${COL[it.c].hex}"/>`;
+      }
+    } else if (it.id === 'kid') s += `<circle class="p-kid" cx="${it.x}" cy="${it.z}" r="0.12"/>`;
+    else if (it.id === 'adult') s += `<circle class="p-adult" cx="${it.x}" cy="${it.z}" r="0.17"/>`;
+    else if (it.id === 'door') s += `<g transform="translate(${it.x} ${it.z}) rotate(${it.r * 90})"><path class="p-door" d="M-0.45 -0.45 L0.45 -0.45 A0.9 0.9 0 0 1 -0.45 0.45 Z"/></g>`;
+    else { const r = rectOf(it); s += `<rect class="p-furn" x="${r.x0}" y="${r.z0}" width="${r.x1 - r.x0}" height="${r.z1 - r.z0}" rx="0.04"/>`; }
+  }
+  return s + '</svg>';
+}
+const WHO = { home: '아파트', daycare: '어린이집' };
+// 공간 예시: 왼쪽 목록에서 고르면 오른쪽에 그 평면을 크게 보여 준다
+let placeCur = SCENES.some(s => s.id === 'apt30') ? 'apt30' : SCENES[0].id;
+function renderPlaces() {
+  $('#placeList').innerHTML = SCENES.map(sc => {
+    const st = sceneState(sc.id), mods = st.items.filter(i => i.k === 'm').length;
+    return `<button type="button" class="place-pick" data-pick="${sc.id}" aria-pressed="${sc.id === placeCur}"><span class="who ${sc.who}">${WHO[sc.who]}</span><b>${esc(sc.name)}</b><small>${fmt(st.room.w)} × ${fmt(st.room.d)} m, 모듈 ${mods}개</small></button>`;
+  }).join('');
+  const sc = SCENES.find(s => s.id === placeCur), st = sceneState(sc.id);
+  $('#placeView').innerHTML = `<div class="plan">${planSvg(st)}</div><div class="place-txt"><h3>${esc(sc.name)}</h3><p>${esc(sc.text)}</p><button type="button" class="btn btn-primary" data-room="${sc.id}">플래너에서 열기</button></div>`;
+}
+renderPlaces();
+$('#placeList').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; placeCur = b.dataset.pick; renderPlaces(); });
+$('#placeView').addEventListener('click', e => {
+  const b = e.target.closest('[data-room]'); if (!b || loading) return;
+  openScene(b.dataset.room);
+  goPage('planner');
+});
+function openScene(id) {
+  state = sceneState(id); selected = null; dropAll = true; commit(); setView('iso');
+  toast(`${SCENES.find(s => s.id === id).name} 예시를 열었어요. 되돌리기로 이전 배치에 돌아갈 수 있어요.`);
+}
+// 플래너 위 공간 고르기: 아파트 아이방 세 평형과 어린이집 두 반
+$('#spaceBar').innerHTML = [['home', '아파트 아이방'], ['daycare', '어린이집']].map(([g, label]) =>
+  `<div class="sp-group" role="group" aria-label="${label}"><span class="sp-label">${label}</span>${ROOMS.filter(r => r.group === g).map(r =>
+    `<button type="button" class="chip sp" data-room="${r.id}" aria-pressed="false" title="${esc(r.note)}">${esc(r.name.replace('어린이집 ', '').replace(' 아이방', ''))} <small>${fmt(r.w, 1)} × ${fmt(r.d, 1)} m</small></button>`).join('')}</div>`).join('');
+$('#spaceBar').addEventListener('click', e => { const b = e.target.closest('[data-room]'); if (b && !loading) openScene(b.dataset.room); });
+
+/* ---------- 첫 페이지: 각 페이지로 가는 타일의 그림 (그 페이지에서 쓰는 것을 그대로 가져온다) ---------- */
+const HOME_MODS = ['m02', 'm03', 'm08', 'm09'];   // 네 동작에서 하나씩, 색이 겹치지 않게
+function renderHomeTiles() {
+  const hm = $('#homeMods');
+  if (hm) hm.innerHTML = HOME_MODS.map(id => `<span class="hm">${thumbs[id] ? `<img src="${thumbs[id]}" alt="">` : '<span class="ph"></span>'}</span>`).join('');
+  // 공간 예시 다섯 곳: 작은 평면과 이름, 치수 (공간 예시 페이지의 목록과 같은 내용)
+  const hp = $('#homePlaces');
+  if (hp) hp.innerHTML = SCENES.map(sc => {
+    const st = sceneState(sc.id);
+    return `<span class="hp-row"><span class="hp-plan">${planSvg(st)}</span><b>${esc(sc.name)}</b><small>${fmt(st.room.w)} × ${fmt(st.room.d)} m</small></span>`;
+  }).join('');
+}
+renderHomeTiles();
+// 플래너 타일: 지금 플래너에 놓인 방을 같은 아이소 각도로 한 장 찍는다 (첫 페이지로 돌아올 때마다 새로)
+function plannerShot() {
+  const host = $('#homePlan'); if (!host || loading) return;
+  const W = 960, H = 640, { w, d } = state.room, c = new THREE.Vector3(w / 2, 0, d / 2);
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+  cam.position.copy(c).addScaledVector(ISO, 50); cam.up.set(0, 1, 0); cam.lookAt(c); cam.updateMatrixWorld(true);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const x of [-WALL_T, w + WALL_T]) for (const z of [-WALL_T, d + WALL_T]) for (const y of [0, CUT]) {
+    _v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, _v.x); x1 = Math.max(x1, _v.x); y0 = Math.min(y0, _v.y); y1 = Math.max(y1, _v.y);
+  }
+  const a = W / H; let hw = (x1 - x0) / 2 * 1.1, hh = (y1 - y0) / 2 * 1.1;
+  if (hw / hh > a) hh = hw / a; else hw = hh * a;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  Object.assign(cam, { left: cx - hw, right: cx + hw, top: cy + hh, bottom: cy - hh }); cam.updateProjectionMatrix();
+  // 벽은 이 사진의 카메라 기준으로 자른다: 앞쪽 벽은 낮게(CURB), 뒤쪽 벽은 허리 높이(CUT). 찍고 나면 플래너의 벽 높이로 되돌린다
+  for (const wl of walls) { _v.copy(cam.position).sub(wl.center).setY(0).normalize(); wl.mesh.scale.y = (_v.dot(wl.out) > 0.15 ? CURB : CUT) / FULL; }
+  try { host.innerHTML = `<img src="${snap(scene, cam, W, H)}" alt="">`; } catch (e) { /* 그림 없이 둔다 */ }
+  for (const wl of walls) wl.mesh.scale.y = Math.max(0.01, wl.s.p.h / FULL);
+}
+addEventListener('playce:view', e => { if (e.detail === 'home') plannerShot(); });
+
+// 600 그리드 · 나비키 평면도 (실제 치수)
+const PROF = [[-68, 0], [-56, 12], [-89, 55], [-74, 75], [74, 75], [89, 55], [56, 12], [68, 0]];
+function modOutline(x0, y0, L) {
+  const pts = [];
+  const edge = (ax, ay, tx, ty, nx, ny, len, cs) => {
+    pts.push([ax, ay]);
+    for (const c of cs) for (const [s, dp] of PROF) pts.push([ax + tx * (c + s) + nx * dp, ay + ty * (c + s) + ny * dp]);
+  };
+  edge(x0, y0, 1, 0, 0, 1, L, [300, L - 300]);
+  edge(x0 + L, y0, 0, 1, -1, 0, 600, [300]);
+  edge(x0 + L, y0 + 600, -1, 0, 0, -1, L, [300, L - 300]);
+  edge(x0, y0 + 600, 0, -1, 1, 0, 600, [300]);
+  return pts;
+}
+function keyOutline(px, py, ux, uy) {
+  const vx = -uy, vy = ux, k = 0.95, a = [], b = [];
+  for (const [s, dp] of PROF) { a.push([px + vx * s * k + ux * dp * k, py + vy * s * k + uy * dp * k]); b.unshift([px + vx * s * k - ux * dp * k, py + vy * s * k - uy * dp * k]); }
+  return a.concat(b);
+}
+function drawGridFig() {
+  const host = $('#gridFig'), W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
+  const TW = 4200, TH = 1200, padX = 34, padT = 30, padB = 46;
+  const k = Math.min((W - padX * 2) / TW, (H - padT - padB) / TH), ox = (W - TW * k) / 2, oy = padT + (H - padT - padB - TH * k) / 2;
+  const P = pts => pts.map(([x, y]) => `${(ox + x * k).toFixed(1)},${(oy + y * k).toFixed(1)}`).join(' ');
+  const X = x => ox + x * k, Y = y => oy + y * k;
+  const mods = [[0, 0, 2400, COL.blue.hex, '4칸'], [2400, 0, 1800, COL.sage.hex, '3칸'], [0, 600, 2400, COL.terra.hex, '4칸']];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="모듈 세 개를 나비키로 이은 평면도">`;
+  for (const [x0, y0, L, c, cells] of mods) {
+    s += `<polygon points="${P(modOutline(x0, y0, L))}" fill="${c}" stroke="#1d1d1b" stroke-width="1"/>`;
+    s += `<text class="g-in" x="${X(x0 + L / 2)}" y="${Y(y0 + 300) + 4}" text-anchor="middle">${cells}</text>`;
+    for (let x = x0 + 600; x < x0 + L; x += 600) s += `<line x1="${X(x)}" y1="${Y(y0) + 5}" x2="${X(x)}" y2="${Y(y0 + 600) - 5}" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 4"/>`;
+  }
+  for (const [px, py, ux, uy] of [[2400, 300, 1, 0], [300, 600, 0, 1], [2100, 600, 0, 1]])
+    s += `<polygon points="${P(keyOutline(px, py, ux, uy))}" fill="#fbf7ef" stroke="#1d1d1b" stroke-width="1.2"/>`;
+  const dim = (x1, x2, yy, label) => {
+    const a = X(x1), b = X(x2);
+    return `<g class="g-dim"><line x1="${a}" y1="${yy}" x2="${b}" y2="${yy}"/><line x1="${a}" y1="${yy - 5}" x2="${a}" y2="${yy + 5}"/><line x1="${b}" y1="${yy - 5}" x2="${b}" y2="${yy + 5}"/><text x="${(a + b) / 2}" y="${yy + 17}" text-anchor="middle">${label}</text></g>`;
+  };
+  s += dim(0, 2400, Y(1200) + 14, '2400');
+  s += dim(2400, 4200, Y(600) + 14, '1800');
+  const vx = X(0) - 14;
+  s += `<g class="g-dim"><line x1="${vx}" y1="${Y(0)}" x2="${vx}" y2="${Y(600)}"/><line x1="${vx - 5}" y1="${Y(0)}" x2="${vx + 5}" y2="${Y(0)}"/><line x1="${vx - 5}" y1="${Y(600)}" x2="${vx + 5}" y2="${Y(600)}"/>
+    <text x="${vx - 6}" y="${(Y(0) + Y(600)) / 2}" text-anchor="middle" transform="rotate(-90 ${vx - 6} ${(Y(0) + Y(600)) / 2})" dy="-2">600</text></g>`;
+  const kx = X(2400), ky = Y(300);
+  s += `<g class="g-call"><line x1="${kx}" y1="${ky - 12}" x2="${kx + 26}" y2="${Y(0) - 14}"/><text x="${kx + 30}" y="${Y(0) - 10}">나비키</text></g>`;
+  host.innerHTML = s + '</svg>';
+}
+new ResizeObserver(drawGridFig).observe($('#gridFig'));
+
+// 내비 아래 경계: 내용이 겹칠 때만
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+
+/* ---------- 히어로: 14종 라인업 (정투영 축측) ---------- */
+const hero = { r: null };
+function initHero() {
+  const host = $('#heroStage'); if (!host) return;
+  let r;
+  try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  setupRenderer(r, 1.0);
+  r.domElement.setAttribute('aria-hidden', 'true');
+  host.prepend(r.domElement);
+  // 셰이더가 거부되면(엄격한 GPU) 정지 이미지를 그대로 둔다
+  let glFail = false;
+  r.debug.onShaderError = () => { glFail = true; host.classList.remove('live'); };
+  const s = new THREE.Scene();
+  const { sun: hs } = lightRig(r, s, 0.5);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.1 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
+  const items = MODULES.map(m => {
+    const g = new THREE.Group(), mat = feltMat(COL[m.color].hex);
+    const mesh = new THREE.Mesh(geo[m.id].shell, mat); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh);
+    g.userData.m = m; g.rotation.y = -Math.PI / 2; g.visible = false; s.add(g);
+    return { g, m, s: { p: { y: 0 }, v: { y: 0 } }, wait: 0, live: false, drop: true, cx: 0, cy: 0 };
+  });
+  let rows = 1, needsH = true, entered = false, visible = true;
+  // 모듈마다 화면 위 가운데 자리 (놓인 높이 0 기준). 카드를 그 자리에서 키우고, 카드 안에서 움직일 때 가장 가까운 모듈을 고른다
+  function centers() {
+    const w = host.clientWidth, h = host.clientHeight, b = new THREE.Box3();
+    for (const it of items) {
+      const y = it.g.position.y; it.g.position.y = 0; it.g.updateMatrixWorld(true);
+      b.setFromObject(it.g); b.getCenter(_v).project(cam);
+      it.cx = (_v.x + 1) / 2 * w; it.cy = (1 - _v.y) / 2 * h;
+      it.g.position.y = y; it.g.updateMatrixWorld(true);
+    }
+  }
+  function layout() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    r.setSize(w, h);
+    rows = w / h > 1.9 ? 1 : 2;
+    const per = Math.ceil(items.length / rows), gap = rows === 1 ? 0.5 : 0.55, step = 0.6 + gap;
+    items.forEach((it, i) => {
+      const row = Math.floor(i / per), col = i % per;
+      const n = Math.min(per, items.length - row * per);
+      it.g.position.x = (col - (n - 1) / 2) * step + (rows > 1 && row ? step / 2 : 0);
+      it.g.position.z = rows === 1 ? 0 : (row - (rows - 1) / 2) * 3.0;
+    });
+    const dir = rows === 1 ? isoDir(D2R(13), D2R(28)) : isoDir(D2R(24), D2R(30));
+    cam.position.copy(dir).multiplyScalar(60); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const box = new THREE.Box3();
+    for (const it of items) {
+      box.setFromObject(it.g, true);
+      for (const x of [box.min.x, box.max.x]) for (const y of [0, box.max.y + 0.08]) for (const z of [box.min.z, box.max.z]) {
+        _v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, _v.x); x1 = Math.max(x1, _v.x); y0 = Math.min(y0, _v.y); y1 = Math.max(y1, _v.y);
+      }
+    }
+    const a = w / h, mx = 0.03, my = 0.06;
+    let hw = (x1 - x0) / 2 * (1 + mx), hh = (y1 - y0) / 2 * (1 + my);
+    if (hw / hh > a) hh = hw / a; else hw = hh * a;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    Object.assign(cam, { left: cx - hw, right: cx + hw, top: cy + hh, bottom: cy - hh }); cam.updateProjectionMatrix();
+    const span = Math.max(x1 - x0, 6);
+    hs.position.set(-span * 0.35, span * 0.9 + 4, span * 0.25); hs.target.position.set(0, 0, 0);
+    Object.assign(hs.shadow.camera, { left: -span * 0.75, right: span * 0.75, top: span * 0.75, bottom: -span * 0.75, near: 0.5, far: span * 4 + 20 }); hs.shadow.camera.updateProjectionMatrix();
+    centers();
+    if (cur) placeCard(cur, true);
+    needsH = true;
+  }
+  function enter() {
+    if (entered) return; entered = true;
+    let started = false;
+    const start = () => {
+      if (started) return; started = true;
+      items.forEach((it, i) => {
+        if (reduced) { it.g.visible = true; it.live = true; it.drop = false; return; }
+        // 쫘라락: 왼쪽부터 45ms 간격으로, 모듈 높이의 두 배 넘는 곳에서 떨어진다
+        it.wait = 0.22 + i * 0.045; it.s.p.y = 1.5; it.s.v.y = 0; it.g.position.y = 1.5;
+      });
+      needsH = true;
+    };
+    const de = document.documentElement;
+    if (de.classList.contains('intro') && !de.classList.contains('intro-go')) {
+      addEventListener('playce:intro-go', start, { once: true });
+      setTimeout(start, 4000);   // 막 스크립트가 멈춰도 모듈은 나온다
+    } else start();
+  }
+  const hray = new THREE.Raycaster(), hv = new THREE.Vector2();
+  function pickHero(e) {
+    const rc = r.domElement.getBoundingClientRect();
+    hv.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+    hray.setFromCamera(hv, cam);
+    const hit = hray.intersectObjects(items.filter(i => i.live).map(i => i.g), true)[0];
+    if (!hit) return null;
+    let o = hit.object; while (o && !o.userData.m) o = o.parent;
+    return items.find(i => i.g === o) || null;
+  }
+
+  /* 가리키면 모듈이 카드 한 장이 된다.
+     참고: Aceternity UI Expandable Card (항목이 제자리에서 그림·이름·설명·버튼을 가진 카드로 자라난다, 뒤는 물러난다)
+          + Focus Cards (나머지는 blur 4px, scale .98: 색은 그대로 두고 초점만 뺀다).
+     카드는 모듈 자리에서 자라나고, 카드 안에서 마우스를 옆으로 옮기면 가장 가까운 모듈로 미끄러져 바뀐다. 나가면 그 자리로 줄어든다. */
+  const card = $('#heroCard');
+  let cur = null;
+  function fillCard(it) {
+    const m = it.m, g = GROUPS.find(x => x.id === m.group);
+    card.innerHTML = `<div class="hc-pic">${thumbs[m.id] ? `<img src="${thumbs[m.id]}" alt="">` : '<span class="ph"></span>'}${pictos[m.id] ? `<img class="picto" src="${pictos[m.id]}" alt="">` : ''}</div>
+      <div class="hc-bd"><div class="hc-tt"><b>${m.no} ${esc(m.name)}</b><span class="badge"><i class="dot" style="background:${GROUP_HUE[m.group]}"></i>${esc(g ? g.name : '')}</span></div>
+      <p>${esc(m.desc || '')}</p>
+      <div class="hc-row"><span class="hc-spec"><b>${m.L} × ${m.W} × ${m.H}</b> mm</span><span class="btn btn-primary btn-sm">플래너에 놓기</span></div></div>`;
+  }
+  function placeCard(it, jump) {
+    const w = host.clientWidth, h = host.clientHeight;
+    card.classList.toggle('compact', h < 330);   // 무대가 낮으면(작은 노트북) 설명 줄을 빼서 카드가 잘리지 않게
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    const pic = card.querySelector('.hc-pic'), ph = pic ? pic.offsetTop + pic.offsetHeight / 2 : ch / 3;
+    // 카드 그림의 가운데가 모듈 가운데에 오게. 옆과 아래로는 무대 밖으로 나가지 않고(아래는 히어로 여백 16px까지),
+    // 위로는 버튼 줄 쪽으로 올라갈 수 있다. 둘이 부딪히면 아래가 잘리지 않는 쪽을 고른다
+    const x = clamp(it.cx - cw / 2, 0, Math.max(0, w - cw)), maxY = h - ch + 16;
+    const y = Math.min(maxY, Math.max(-Math.min(220, host.offsetTop), it.cy - ph));
+    if (jump) card.classList.add('jump');
+    card.style.setProperty('--x', x + 'px'); card.style.setProperty('--y', y + 'px');
+    card.style.setProperty('--ox', (it.cx - x) + 'px'); card.style.setProperty('--oy', (it.cy - y) + 'px');
+    if (jump) { void card.offsetWidth; card.classList.remove('jump'); }
+  }
+  function showCard(it) {
+    if (it === cur) return;
+    if (!it) {
+      card.classList.remove('on'); host.classList.remove('focus'); cur = null; logoPicto(null); return;
+    }
+    const was = !!cur; cur = it;
+    fillCard(it);
+    placeCard(it, !was);   // 처음 뜰 때는 그 모듈 자리에서 바로 자라나고, 떠 있을 때는 다음 모듈로 미끄러진다
+    card.classList.add('on'); host.classList.add('focus'); logoPicto(it.m.id);
+  }
+  const inCard = e => { if (!cur) return false; const b = card.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; };
+  function nearest(e) {
+    const rc = host.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
+    let best = null, bd = Infinity;
+    for (const it of items) { if (!it.live) continue; const d = Math.hypot(it.cx - x, (it.cy - y) * (rows > 1 ? 1 : 0.35)); if (d < bd) { bd = d; best = it; } }
+    // 가운데쯤에서 왔다 갔다 하지 않도록, 지금 카드보다 10px 넘게 가까워야 바꾼다
+    if (best && cur && best !== cur && Math.hypot(cur.cx - x, (cur.cy - y) * (rows > 1 ? 1 : 0.35)) - bd < 10) return cur;
+    return best;
+  }
+  host.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (inCard(e)) { showCard(nearest(e)); return; }
+    showCard(pickHero(e));
+  });
+  host.addEventListener('pointerleave', () => showCard(null));
+  host.addEventListener('click', e => {
+    const it = cur || pickHero(e); if (!it || loading) return;
+    showCard(null); addModule(it.m.id, it.m.color); goPage('planner');
+  });
+  let last = performance.now();
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
+    const hr = host.getBoundingClientRect(), near = hr.bottom > 0 && hr.top < innerHeight;
+    if (near && !visible) needsH = true;
+    visible = near;
+    if (!visible) return;
+    let busy = false;
+    const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n;
+    for (const it of items) {
+      if (it.wait > 0) { it.wait -= dt; busy = true; if (it.wait > 0) continue; it.g.visible = true; it.live = true; }
+      if (!it.g.visible) continue;
+      for (let i = 0; i < n; i++) { const b = spring(it.s, 'y', 0, h, it.drop ? SP.drop : SP.lift); busy = b || busy; if (!b) it.drop = false; }
+      it.g.position.y = Math.max(0, it.s.p.y);
+    }
+    if (busy || needsH) { r.render(s, cam); needsH = false; if (!glFail) host.classList.add('live'); }
+  }
+  new ResizeObserver(layout).observe(host);
+  layout(); enter(); requestAnimationFrame(frame);
+  hero.r = r;
+}
+
+/* ---------- 모델 불러오기 ---------- */
+async function fetchBytes(url, onBytes) {
+  const res = await fetch(url); if (!res.ok) throw new Error(url + ' ' + res.status);
+  if (!res.body || !res.body.getReader) { const b = await res.arrayBuffer(); onBytes(b.byteLength); return b; }
+  const rd = res.body.getReader(), chunks = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); n += value.length; onBytes(value.length); }
+  const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out.buffer;
+}
+// 모델은 버퍼를 base64로 품은 glTF JSON(.json)으로 둔다. data: 주소를 다시 불러오지 않도록 메모리에서 GLB로 묶어 파싱한다.
+function jsonToGlb(json) {
+  json = structuredClone(json);
+  const uri = json.buffers?.[0]?.uri;
+  if (!uri || !uri.startsWith('data:')) throw new Error('model buffer');
+  const s = atob(uri.slice(uri.indexOf(',') + 1)), bin = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) bin[i] = s.charCodeAt(i);
+  delete json.buffers[0].uri;
+  const js = new TextEncoder().encode(JSON.stringify(json)), jp = (4 - js.length % 4) % 4, bp = (4 - bin.length % 4) % 4;
+  const total = 28 + js.length + jp + bin.length + bp, out = new ArrayBuffer(total), dv = new DataView(out), u8 = new Uint8Array(out);
+  dv.setUint32(0, 0x46546c67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true);
+  dv.setUint32(12, js.length + jp, true); dv.setUint32(16, 0x4e4f534a, true); u8.set(js, 20); u8.fill(0x20, 20 + js.length, 20 + js.length + jp);
+  const o = 20 + js.length + jp; dv.setUint32(o, bin.length + bp, true); dv.setUint32(o + 4, 0x004e4942, true); u8.set(bin, o + 8);
+  return out;
+}
+async function loadModels() {
+  const ids = [...MODULES.map(m => m.id), 'key'], loader = new GLTFLoader();
+  let bytes = 0, done = 0;
+  const prog = () => { $('#loadTxt').textContent = `모델 불러오는 중 ${done}/${ids.length}, ${(bytes / 1048576).toFixed(1)} MB`; $('#loadBar').style.width = (done / ids.length * 100) + '%'; };
+  prog();
+  // 폴더에서 바로 연 페이지(file://)는 fetch가 막히므로, 같은 모델을 담은 일반 스크립트 models.js로 읽는다
+  let pack = window.PLAYCE_MODELS || null;
+  const loadPack = () => pack ? Promise.resolve(pack) : new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'assets/models/models.js';
+    s.onload = () => { pack = window.PLAYCE_MODELS; pack ? ok(pack) : no(new Error('models.js empty')); };
+    s.onerror = () => no(new Error('models.js')); document.head.append(s);
+  });
+  if (location.protocol === 'file:') await loadPack();
+  await Promise.all(ids.map(async id => {
+    let json;
+    if (pack) json = pack[id];
+    else {
+      try { json = JSON.parse(new TextDecoder().decode(await fetchBytes(`assets/models/${id}.json`, n => { bytes += n; prog(); }))); }
+      catch (err) { json = (await loadPack())[id]; }
+    }
+    const gltf = await loader.parseAsync(jsonToGlb(json), '');
+    const out = {}; gltf.scene.traverse(o => { if (o.isMesh) { o.geometry.userData.shared = true; out[o.name] = o.geometry; } });
+    geo[id] = out; done++; prog();
+  }));
+}
+
+// 썸네일은 플래너 렌더러로 그린다: WebGL 컨텍스트를 하나 더 만들지 않는다.
+// 렌더러에 알파가 없으니 흰 바탕에 그리고, 회색 칸 위에서는 multiply로 얹는다.
+// 플래너 렌더러로 한 장 찍고 화면을 되돌린다 (같은 작업 안: 화면에는 비치지 않는다)
+function snap(s, cam, w, h) {
+  const r = renderer, pr = r.getPixelRatio(), sz = r.getSize(new THREE.Vector2());
+  r.setPixelRatio(1); r.setSize(w, h, false);
+  r.render(s, cam);
+  const url = r.domElement.toDataURL('image/webp', 0.92);
+  r.setPixelRatio(pr); r.setSize(sz.x, sz.y, false);
+  draw(); labelR.render(scene, camera);
+  return url;
+}
+function thumbRig(w, h) {
+  const r = renderer;
+  const s = new THREE.Scene(), { sun: l, pm } = lightRig(r, s, 0.5);
+  s.background = new THREE.Color('#ffffff');
+  l.position.set(-2.5, 6, 2.2);
+  Object.assign(l.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 }); l.shadow.camera.updateProjectionMatrix(); l.shadow.mapSize.set(1024, 1024);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.12 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+  return { r, s, cam, shot(target, dir, half) {
+      const a = w / h; Object.assign(cam, { left: -half * a, right: half * a, top: half, bottom: -half }); cam.updateProjectionMatrix();
+      cam.position.copy(target).addScaledVector(dir.clone().normalize(), 30); cam.lookAt(target);
+      return snap(s, cam, w, h); },
+    dispose() { s.environment?.dispose(); pm.dispose(); } };
+}
+async function makeThumbs() {
+  const rig = thumbRig(480, 320), dir = isoDir(D2R(40), D2R(30)), tgt = new THREE.Vector3(0, 0.3, 0);
+  for (const m of MODULES) {
+    const mat = feltMat(COL[m.color].hex), mesh = new THREE.Mesh(geo[m.id].shell, mat); mesh.castShadow = mesh.receiveShadow = true;
+    rig.s.add(mesh); thumbs[m.id] = rig.shot(tgt, dir, 0.88); rig.s.remove(mesh); mat.dispose();
+    await new Promise(r => setTimeout(r, 0));
+  }
+  // 나비키 분해 렌더는 assets/img/joint.webp (같은 장면을 1600×900으로 미리 렌더한 파일)
+  rig.dispose();
+  makePictos();
+}
+// 픽토그램: 모듈의 실루엣을 흰색으로, 검은 정사각형에 (BIG의 프로젝트 아이콘처럼).
+// 모두 짧은 변(폭 600) 쪽에서 본다: 굴은 아치의 입구가, 나머지는 경사·계단의 단면이 보인다.
+// 길고 낮은 모양은 작은 크기에서도 읽히게 높이를 최대 2.2배까지 키운다.
+function makePictos() {
+  const ps = new THREE.Scene(); ps.background = new THREE.Color('#111111');
+  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  const pc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+  const sz = new THREE.Vector3(), c = new THREE.Vector3();
+  for (const m of MODULES) {
+    const g = geo[m.id].shell; if (!g.boundingBox) g.computeBoundingBox();
+    g.boundingBox.getSize(sz); g.boundingBox.getCenter(c);
+    const look = sz.x >= sz.z ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+    const wv = look.x ? sz.z : sz.x;
+    let hw = wv / 2 * 1.2, hh = sz.y / 2 * 1.3;
+    if (hh >= hw) hw = hh; else hh = Math.max(hh, hw / 2.2);
+    Object.assign(pc, { left: -hw, right: hw, top: hh, bottom: -hh }); pc.updateProjectionMatrix();
+    pc.position.copy(c).addScaledVector(look, 20); pc.up.set(0, 1, 0); pc.lookAt(c);
+    const mesh = new THREE.Mesh(g, mat); ps.add(mesh);
+    pictos[m.id] = snap(ps, pc, 160, 160);
+    ps.remove(mesh);
+  }
+  mat.dispose();
+}
+// 좌상단 로고가 가리킨 모듈의 픽토그램으로 바뀐다 (BIG처럼). null이면 로고로 돌아간다
+const navLogoA = $('#nav .logo'), navPicto = $('#nav .logo-picto');
+function logoPicto(id) {
+  if (!navLogoA || !navPicto) return;
+  if (id && pictos[id]) { navPicto.style.backgroundImage = `url(${pictos[id]})`; navLogoA.classList.add('pic'); }
+  else navLogoA.classList.remove('pic');
+}
+
+/* ---------- 줄자로 방 재기 (#room) ----------
+   숫자 칸, ±1cm 버튼, 끌어서 맞추는 줄자가 한 값을 함께 쓴다. 줄자는 놓을 때의 속도로 조금 더 미끄러진다.
+   미리보기 평면은 플래너와 같은 규칙(600mm 칸, 오른쪽과 아래의 회색 여유 띠)으로 그린다. */
+const RM = { min: 180, max: 1500 }, PXCM = 6;
+const mIn = { w: $('#mW'), d: $('#mD') };
+let roomDirty = false, pendingRoom = null;
+const clampCm = v => Math.min(RM.max, Math.max(RM.min, Math.round(v)));
+const tapeOf = key => $(`.tape[data-for="${mIn[key].id}"]`);
+const tapePos = { w: 320, d: 330 };
+function placeTape(key) {
+  const t = tapeOf(key); if (!t) return;
+  t.querySelector('.tape-strip').style.transform = `translateX(${t.clientWidth / 2 - (tapePos[key] - RM.min) * PXCM}px)`;
+}
+function setCm(key, v, opt = {}) {
+  const exact = Math.min(RM.max, Math.max(RM.min, v)), cm = Math.round(exact);
+  tapePos[key] = opt.float ? exact : cm;
+  if (!opt.fromInput) mIn[key].value = cm;
+  const t = tapeOf(key); t.setAttribute('aria-valuenow', cm); t.setAttribute('aria-valuetext', cm + 'cm');
+  placeTape(key);
+  if (!opt.quiet) roomDirty = true;
+  drawRoomPrev();
+}
+function syncRoomStep(w, d) { setCm('w', w * 100, { quiet: true }); setCm('d', d * 100, { quiet: true }); }
+function buildTapes() {
+  // 첫 페이지 '방 크기 재기' 타일의 줄자도 같은 눈금 (320cm에 멈춰 있는 그림)
+  for (const key of ['w', 'd', 'home']) {
+    const strip = key === 'home' ? $('.pt-tape .tape-strip') : tapeOf(key).querySelector('.tape-strip');
+    if (!strip) continue;
+    let h = '';
+    for (let v = RM.min; v <= RM.max; v += 10) h += `<span class="${v % 100 ? '' : 'm'}" style="left:${(v - RM.min) * PXCM}px">${v}</span>`;
+    strip.innerHTML = h; strip.style.width = `${(RM.max - RM.min) * PXCM + 1}px`;
+  }
+}
+function drawRoomPrev() {
+  const w = clampCm(tapePos.w), d = clampCm(tapePos.d), c = 60;
+  const cw = Math.floor(w / c), cd = Math.floor(d / c), sw = w - cw * c, sd = d - cd * c;
+  const big = Math.max(w, d), fs = big / 15, pad = fs * 2.6;
+  let g = `<rect class="rp-floor" x="0" y="0" width="${w}" height="${d}"/>`;
+  if (sw) g += `<rect class="rp-spare" x="${cw * c}" y="0" width="${sw}" height="${d}"/>`;
+  if (sd) g += `<rect class="rp-spare" x="0" y="${cd * c}" width="${cw * c}" height="${sd}"/>`;
+  let p = '';
+  for (let i = 1; i <= cw; i++) p += `M${i * c} 0V${cd * c}`;
+  for (let j = 1; j <= cd; j++) p += `M0 ${j * c}H${cw * c}`;
+  g += `<path class="rp-grid" d="${p}"/><rect class="rp-wall" x="0" y="0" width="${w}" height="${d}"/>`;
+  const ty = -pad * .45, tx = -pad * .45;
+  g += `<path class="rp-dim" d="M0 ${ty}H${w}M0 ${ty - fs * .35}V${ty + fs * .35}M${w} ${ty - fs * .35}V${ty + fs * .35}M${tx} 0V${d}M${tx - fs * .35} 0H${tx + fs * .35}M${tx - fs * .35} ${d}H${tx + fs * .35}"/>`;
+  g += `<text class="rp-t" x="${w / 2}" y="${ty - fs * .5}" font-size="${fs}" text-anchor="middle">가로 ${w}cm</text>`;
+  g += `<text class="rp-t" x="${tx - fs * .5}" y="${d / 2}" font-size="${fs}" text-anchor="middle" transform="rotate(-90 ${tx - fs * .5} ${d / 2})">세로 ${d}cm</text>`;
+  const svg = $('#roomPrev');
+  svg.setAttribute('viewBox', `${-pad * 1.25} ${-pad * 1.25} ${w + pad * 1.6} ${d + pad * 1.6}`);
+  svg.innerHTML = g;
+  const hs = $('#homeRoom'); if (hs) { hs.setAttribute('viewBox', svg.getAttribute('viewBox')); hs.innerHTML = g; }
+  $('#mHint').textContent = `바닥 ${fmt(w * d / 10000, 1)}㎡, 600mm 칸 ${cw} × ${cd}${sw || sd ? `, 벽 쪽 여유 가로 ${sw}cm 세로 ${sd}cm` : ', 칸이 딱 맞아요'}`;
+}
+for (const key of ['w', 'd']) {
+  const inp = mIn[key], t = tapeOf(key);
+  inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (v >= RM.min && v <= RM.max) setCm(key, v, { fromInput: true }); });
+  inp.addEventListener('change', () => { const v = parseFloat(inp.value); setCm(key, v > 0 ? v : tapePos[key]); });
+  // 줄자: 끌면 1:1로 따라오고(왼쪽으로 끌면 값이 커진다), 놓으면 손의 속도로 조금 더 간 뒤 1cm에 선다
+  let drag = null, fling = 0;
+  t.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(fling); t.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, v0: tapePos[key], hist: [[e.timeStamp, e.clientX]] }; t.classList.add('drag');
+  });
+  t.addEventListener('pointermove', e => {
+    if (!drag) return;
+    drag.hist.push([e.timeStamp, e.clientX]); if (drag.hist.length > 6) drag.hist.shift();
+    setCm(key, drag.v0 - (e.clientX - drag.x) / PXCM, { float: true });
+  });
+  const end = () => {
+    if (!drag) return;
+    const h = drag.hist, a = h[0], b = h[h.length - 1], dt = b[0] - a[0];
+    let vel = dt > 0 ? -(b[1] - a[1]) / dt / PXCM : 0; // cm/ms
+    drag = null; t.classList.remove('drag');
+    if (reduced || Math.abs(vel) < 0.02) { setCm(key, tapePos[key]); return; }
+    let last = performance.now();
+    const step = now => {
+      const k = now - last; last = now; vel *= Math.pow(0.996, k);
+      const nv = tapePos[key] + vel * k;
+      if (Math.abs(vel) < 0.005 || nv <= RM.min || nv >= RM.max) { setCm(key, nv); return; }
+      setCm(key, nv, { float: true }); fling = requestAnimationFrame(step);
+    };
+    fling = requestAnimationFrame(step);
+  };
+  t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
+  t.addEventListener('keydown', e => {
+    const m = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key];
+    if (m) { e.preventDefault(); setCm(key, tapePos[key] + m * (e.shiftKey ? 10 : 1)); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); setCm(key, e.key === 'Home' ? RM.min : RM.max); }
+  });
+}
+$('#roomForm').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (b) { const key = b.dataset.for === 'mW' ? 'w' : 'd'; setCm(key, clampCm(tapePos[key]) + +b.dataset.d); return; }
+  const p = e.target.closest('[data-rp]'); if (p) { const r = ROOMS.find(x => x.id === p.dataset.rp); setCm('w', r.w * 100); setCm('d', r.d * 100); }
+});
+$('#roomPresets').innerHTML = ROOMS.map(r => `<button type="button" class="chip" data-rp="${r.id}">${esc(r.name)} <small>${Math.round(r.w * 100)} × ${Math.round(r.d * 100)}</small></button>`).join('');
+$('#roomForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const w = clampCm(tapePos.w), d = clampCm(tapePos.d);
+  setCm('w', w, { quiet: true }); setCm('d', d, { quiet: true }); roomDirty = false;
+  if (loading) pendingRoom = [w, d];
+  else { setRoom(w / 100, d / 100, '우리 방'); toast(`가로 ${w} × 세로 ${d}cm 방으로 바꿨어요. 벽 밖으로 나간 것은 빨간 점선으로 보여요.`); }
+  goPage('planner');
+});
+new ResizeObserver(() => { placeTape('w'); placeTape('d'); }).observe($('#roomForm'));
+buildTapes(); syncRoomStep(3.2, 3.3); renderMarquee();
+
+/* ---------- 시작 ---------- */
+renderCurColors(); renderPalette(); renderCatalog(); refreshPanels();
+(async () => {
+  try {
+    await loadModels();
+  } catch (err) {
+    $('#loadTxt').textContent = '모델을 불러오지 못했어요. 페이지를 새로 고쳐 주세요.';
+    console.error(err); return;
+  }
+  initHero();
+  loading = false;
+  let st = null;
+  try { st = sanitize(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) { st = null; }
+  state = st || sceneState('apt30');
+  if (pendingRoom) { state.room = { name: '우리 방', w: pendingRoom[0] / 100, d: pendingRoom[1] / 100 }; pendingRoom = null; }
+  buildRoom(); setView('iso'); commit();
+  $('#loading').classList.add('off');
+  requestAnimationFrame(loop);
+  try { await makeThumbs(); } catch (err) { console.warn('thumbs', err); }
+  renderPalette(); renderCatalog(); renderMarquee(); renderHomeTiles(); selSig = ''; sync();
+  plannerShot();
+})();
+
+</script>
+<!-- app:end -->
+</body>
+</html>
