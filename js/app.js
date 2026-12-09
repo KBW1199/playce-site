@@ -1250,7 +1250,7 @@ function renderCatalog() {
   const cards = ENTRIES.map(e => {
     const id = pickOf(e), m = MOD[id], fam = e.ids.length > 1, g = groupOf(e);
     return `<article class="mod spot" data-id="${id}" data-group="${g}"${catGroup !== 'all' && catGroup !== g ? ' hidden' : ''}>
-    <div class="pic">${thumbHtml(id, `${m.name} 모듈 렌더`)}${pictos[id] ? `<img class="picto" src="${pictos[id]}" alt="">` : ''}</div>
+    <div class="pic">${thumbHtml(id, `${m.name} 모듈`)}${pictos[id] ? `<img class="picto" src="${pictos[id]}" alt="">` : ''}</div>
     <div class="bd"><div class="tt"><h3>${esc(fam ? e.name : m.name)}</h3><span class="badge"><i class="dot" style="background:${GROUP_HUE[g]}"></i>${GROUPS.find(x => x.id === g).name}</span></div><p>${esc(fam ? '들어가 숨는 굴. 아이 키에 맞춰 세 가지 높이에서 고릅니다.' : m.desc)}</p>
       <div class="spec"><span><b>${m.L} × ${m.W} × ${m.H}</b> mm</span><span>${m.ribs ? `리브 ${m.ribs}장` : '리브 없는 쉘'}</span></div>
       <div class="acts">${fam ? sizeSeg(e, id, 'data-csize') : ''}<button type="button" class="btn btn-line btn-sm" data-place="${id}">플래너에 놓기</button></div></div></article>`;
