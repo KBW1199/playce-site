@@ -871,29 +871,16 @@ h2.pt-t { margin-top: 8px; max-width: 15em; font-size: clamp(22px, 2vw, 28px); l
 .pt-shot .ph { width: 100%; height: 100%; border-radius: 0; }
 .ptile.pt-plan:hover .pt-shot img { transform: scale(1.02); }
 
-/* ---------- 바탕·타일 색 두 안 (html data-theme) ----------
-   pastel: 사이트 바탕을 옐로(#fdd848) 파스텔로, 첫 페이지 타일은 검정.
-   tint:   바탕은 흰색 그대로, 첫 페이지 타일마다 로고 색 파스텔(로고 색 40% + 흰색 60%). */
+/* ---------- 타일 색: 바탕은 흰색, 첫 페이지 타일마다 로고 색 파스텔(로고 색 40% + 흰색 60%) ---------- */
 .pt-uses img { mix-blend-mode: normal; }   /* 렌더 PNG는 바탕이 투명: 곱하기를 하면 타일 색이 그림에 묻는다 */
-html[data-theme="pastel"] { --bg: #fff6d5; --bg-2: #fdefc0; }
-html[data-theme="pastel"] .nav { background: rgba(255, 246, 213, .86); }
-html[data-theme="pastel"] .menu-on .nav, html[data-theme="pastel"] .menu { background: var(--bg); }
-html[data-theme="pastel"] .ptile { background: #141414; color: #fafafa; box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 12px 24px rgba(0, 0, 0, .1); }
-html[data-theme="pastel"] .ptile:hover { box-shadow: 0 4px 8px rgba(0, 0, 0, .1), 0 18px 36px rgba(0, 0, 0, .16); }
-html[data-theme="pastel"] .pt-k { color: rgba(255, 255, 255, .62); }
-html[data-theme="pastel"] .pt-p { color: rgba(255, 255, 255, .74); }
-html[data-theme="pastel"] .hm, html[data-theme="pastel"] .hp-row { box-shadow: none; }
-html[data-theme="pastel"] .hp-row { color: var(--ink); }
-html[data-theme="pastel"] .pt-room .rp-dim { stroke: rgba(255, 255, 255, .5); }
-html[data-theme="pastel"] .pt-room .rp-t { fill: rgba(255, 255, 255, .82); }
-html[data-theme="tint"] .pt-about { background: #feefb6; }
-html[data-theme="tint"] .pt-mods { background: #ddeed8; }
-html[data-theme="tint"] .pt-sys { background: #d7e0ee; }
-html[data-theme="tint"] .pt-room { background: #fbe7df; }
-html[data-theme="tint"] .pt-places { background: #ebe4f1; }
-html[data-theme="tint"] .pt-plan { background: #fbd5c5; }
-html[data-theme="tint"] .pt-k { color: rgba(9, 9, 11, .58); }
-html[data-theme="tint"] .pt-p { color: rgba(9, 9, 11, .72); }
+.pt-about { background: #feefb6; }
+.pt-mods { background: #ddeed8; }
+.pt-sys { background: #d7e0ee; }
+.pt-room { background: #fbe7df; }
+.pt-places { background: #ebe4f1; }
+.pt-plan { background: #fbd5c5; }
+.pt-k { color: rgba(9, 9, 11, .58); }
+.pt-p { color: rgba(9, 9, 11, .72); }
 
 /* ---------- 다음 페이지: 페이지 끝에서 다음 페이지로 ---------- */
 main > .next-sec { padding: 8px 0 var(--sec); }
