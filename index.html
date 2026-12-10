@@ -574,13 +574,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const CELL = 0.6; // 그리드 한 칸 = 600mm (m 단위)
 
 const COLORS = [
-  // PLAYCE 로고 여섯 글자 색 = 모듈 펠트 색 (발표 덱 06 Brand Identity: P L A Y C E)
-  { id: 'orange', name: '오렌지', hex: '#F0743E' },
-  { id: 'green', name: '그린', hex: '#AAD59E' },
-  { id: 'blue', name: '블루', hex: '#9AB2D4' },
-  { id: 'yellow', name: '옐로', hex: '#FDD848' },
-  { id: 'lilac', name: '라일락', hex: '#CDBCDB' },
-  { id: 'peach', name: '피치', hex: '#F6C3AE' },
+  // logo: PLAYCE 로고 여섯 글자 색 (발표 덱 06 Brand Identity: P L A Y C E)
+  // hex: 사이트에서 가구(3D·평면·색 버튼)에 쓰는 펠트 색 = 로고 색의 색상·밝기 그대로, 채도만 75% (OKLCH)
+  { id: 'orange', name: '오렌지', hex: '#de815c', logo: '#F0743E' },
+  { id: 'green', name: '그린', hex: '#b2d2a9', logo: '#AAD59E' },
+  { id: 'blue', name: '블루', hex: '#a0b2cb', logo: '#9AB2D4' },
+  { id: 'yellow', name: '옐로', hex: '#f4da7a', logo: '#FDD848' },
+  { id: 'lilac', name: '라일락', hex: '#cbbed5', logo: '#CDBCDB' },
+  { id: 'peach', name: '피치', hex: '#edc6b7', logo: '#F6C3AE' },
 ];
 
 const GROUPS = [
