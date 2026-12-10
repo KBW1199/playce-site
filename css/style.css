@@ -189,11 +189,11 @@ main > .hero { position: relative; height: 100vh; height: 100svh; min-height: 64
 .stats-row small { font-size: 18px; font-weight: 560; color: var(--muted); }
 /* 장면 모음 (Aceternity Focus Cards): 하나를 가리키면 나머지가 흐려지고 조금 작아진다 */
 .focus { margin-top: 24px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.use { position: relative; grid-column: span 2; height: 300px; border-radius: var(--r-xl); background: var(--surface); overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 40px 20px 16px; transition: filter .3s, transform .3s var(--ease), opacity .3s; }
+.use { position: relative; grid-column: span 2; height: 300px; border-radius: var(--r-xl); background: var(--surface); overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 0; transition: filter .3s, transform .3s var(--ease), opacity .3s; }
 .use:nth-child(-n+2) { grid-column: span 3; height: 340px; }
-.use img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
+.use img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .use:hover img { transform: scale(1.03); }
-.use b { position: absolute; left: 20px; top: 16px; font-size: 15px; font-weight: 620; letter-spacing: -.015em; }
+.use b { position: absolute; left: 14px; bottom: 14px; padding: 7px 11px 8px; border-radius: 12px; background: rgba(255, 255, 255, .9); font-size: 15px; font-weight: 620; letter-spacing: -.015em; }   /* 렌더가 카드를 꽉 채운다: 이름은 흰 칸 위에, 아이 머리와 겹치지 않게 아래에 */
 @media (hover: hover) {
   .focus:has(.use:hover) .use:not(:hover) { filter: blur(4px); transform: scale(.98); }
 }
@@ -679,9 +679,9 @@ dialog::backdrop { background: rgba(9, 9, 11, .3); -webkit-backdrop-filter: blur
   .stats-row > div { padding: 20px 6px 18px; }
   .stats-row small { font-size: 15px; }
   .focus { gap: var(--gutter); }
-  .use, .use:nth-child(-n+2) { height: 200px; padding: 34px 10px 10px; border-radius: var(--r-lg); }
+  .use, .use:nth-child(-n+2) { height: 200px; padding: 0; border-radius: var(--r-lg); }
   .use:first-child { height: 240px; }
-  .use b { left: 14px; top: 12px; font-size: 14px; }
+  .use b { left: 8px; bottom: 8px; padding: 5px 8px 6px; border-radius: 9px; font-size: 13px; }
   .ctabs { width: auto; max-width: none; margin-inline: calc(var(--gut) * -1); border-radius: 0; padding: 3px var(--gut); background: none; box-shadow: inset 0 -1px 0 var(--line); }
   .ctab { height: 36px; padding: 0 12px; }
   .ctab[aria-selected="true"] { background: var(--surface); box-shadow: none; }
@@ -842,7 +842,7 @@ h2.pt-t { margin-top: 8px; max-width: 15em; font-size: clamp(22px, 2vw, 28px); l
 .pt-pic { position: relative; display: block; flex: 1 1 auto; align-self: stretch; min-height: 210px; margin-top: 24px; }
 .pt-pic img { transition: transform .6s var(--ease); }
 .pt-uses { display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding-bottom: 20px; }
-.pt-uses img { width: 46%; max-width: 360px; height: auto; mix-blend-mode: multiply; }
+.pt-uses img { width: 46%; max-width: 360px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
 .ptile:hover .pt-uses img, .ptile:hover .pt-sys-img { transform: scale(1.03); }
 .hmods { position: absolute; inset: 0 0 28px; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 10px; }
 .hm { display: grid; place-items: center; border-radius: var(--r-lg); background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .04); overflow: hidden; }
@@ -872,7 +872,6 @@ h2.pt-t { margin-top: 8px; max-width: 15em; font-size: clamp(22px, 2vw, 28px); l
 .ptile.pt-plan:hover .pt-shot img { transform: scale(1.02); }
 
 /* ---------- 타일 색: 바탕은 흰색, 첫 페이지 타일마다 로고 색 파스텔(로고 색 40% + 흰색 60%) ---------- */
-.pt-uses img { mix-blend-mode: normal; }   /* 렌더 PNG는 바탕이 투명: 곱하기를 하면 타일 색이 그림에 묻는다 */
 .pt-about { background: #feefb6; }
 .pt-mods { background: #ddeed8; }
 .pt-sys { background: #d7e0ee; }
