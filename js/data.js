@@ -79,26 +79,27 @@ export const ROOMS = [
 
 // 대표 조합 TYPE 3가지 (칸 단위, r: 0=가로 1=세로)
 export const COMBOS = [
-  { id: 'void', name: '공간 비우기', desc: '가장자리를 따라 둘러 가운데를 놀이 마당으로 비웁니다.', w: 5, d: 4, items: [
-    { m: 'm08', gx: 0, gz: 0, r: 1, c: 'blue' },
+  // 쓰임 규칙: 아치(서서·기어 지나기)는 띠를 가로질러 가운데 칸으로 지나가므로 그 양쪽 칸을 비운다(아치끼리 맞대면 한 굴).
+  // 넘고 오르고 눕는 모듈은 띠를 따라 쓰므로 끝은 바닥이나 다른 띠의 끝에 닿는다. 앉고 눕는 모듈은 긴 옆 한쪽을 비운다.
+  // 모든 모듈은 나비키로 한 덩어리가 되고, 막다른 곳이 없다.
+  { id: 'void', name: '공간 비우기', desc: '높은 아치로 들어가 마당에서 앉고 눕고, 낮은 아치로 기어 나옵니다.', w: 5, d: 4, items: [
+    { m: 'm01', gx: 0, gz: 0, r: 1, c: 'green' },
     { m: 'm05', gx: 1, gz: 0, r: 0, c: 'orange' },
-    { m: 'm01', gx: 4, gz: 1, r: 1, c: 'green' },
+    { m: 'm02', gx: 4, gz: 1, r: 1, c: 'lilac' },
     { m: 'm04', gx: 0, gz: 3, r: 0, c: 'yellow' },
   ] },
-  { id: 'line', name: '한 줄로 이어붙이기', desc: '한 줄로 이어 지나고, 앉고, 숨는 동선을 만듭니다.', w: 7, d: 4, items: [
-    { m: 'm02', gx: 0, gz: 0, r: 1, c: 'orange' },
-    { m: 'm13', gx: 0, gz: 3, r: 0, c: 'yellow' },
-    { m: 'm11', gx: 3, gz: 1, r: 1, c: 'lilac' },
-    { m: 'm08', gx: 4, gz: 1, r: 0, c: 'blue' },
+  { id: 'line', name: '한 줄로 이어붙이기', desc: '오르내리고, 서서 지나고, 타고 넘고, 기어 지나는 길을 한 줄로 잇습니다.', w: 9, d: 3, items: [
+    { m: 'm07', gx: 0, gz: 0, r: 0, c: 'yellow' },
+    { m: 'm01', gx: 4, gz: 0, r: 1, c: 'green' },
+    { m: 'm08', gx: 5, gz: 2, r: 0, c: 'peach' },
+    { m: 'm02', gx: 8, gz: 0, r: 1, c: 'lilac' },
   ] },
-  { id: 'fill', name: '공간 채우기', desc: '빈틈없이 맞물려 하나의 큰 놀이 지형을 만듭니다.', w: 5, d: 5, items: [
-    { m: 'm04', gx: 0, gz: 0, r: 0, c: 'yellow' },
-    { m: 'm14', gx: 4, gz: 0, r: 1, c: 'peach' },
-    { m: 'm06', gx: 0, gz: 1, r: 1, c: 'peach' },
-    { m: 'm12', gx: 1, gz: 1, r: 1, c: 'blue' },
-    { m: 'm02', gx: 2, gz: 1, r: 1, c: 'lilac' },
-    { m: 'm08', gx: 3, gz: 1, r: 1, c: 'orange' },
-    { m: 'm05', gx: 1, gz: 4, r: 0, c: 'yellow' },
+  { id: 'fill', name: '공간 채우기', desc: '아치 셋을 맞대어 가운데에 굴을 내고, 양옆은 타고 넘고 기대앉습니다.', w: 5, d: 3, items: [
+    { m: 'm08', gx: 0, gz: 0, r: 1, c: 'peach' },
+    { m: 'm01', gx: 1, gz: 0, r: 0, c: 'green' },
+    { m: 'm02', gx: 1, gz: 1, r: 0, c: 'lilac' },
+    { m: 'm01', gx: 1, gz: 2, r: 0, c: 'blue' },
+    { m: 'm13', gx: 4, gz: 0, r: 1, c: 'yellow' },
   ] },
 ];
 
