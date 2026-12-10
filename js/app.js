@@ -91,7 +91,7 @@ const D2R = THREE.MathUtils.degToRad;
 /* ---------- 상태 ---------- */
 let state = { room: { name: '놀이방', w: 4.2, d: 4.8 }, items: [] };
 let selected = null;
-let curColor = 'sage';
+let curColor = 'green';
 let loading = true;
 let appActive = false;
 const view = { mode: 'iso', grid: true, keys: true, xray: false };
@@ -1395,7 +1395,7 @@ function drawGridFig() {
   const k = Math.min((W - padX * 2) / TW, (H - padT - padB) / TH), ox = (W - TW * k) / 2, oy = padT + (H - padT - padB - TH * k) / 2;
   const P = pts => pts.map(([x, y]) => `${(ox + x * k).toFixed(1)},${(oy + y * k).toFixed(1)}`).join(' ');
   const X = x => ox + x * k, Y = y => oy + y * k;
-  const mods = [[0, 0, 2400, COL.blue.hex, '4칸'], [2400, 0, 1800, COL.sage.hex, '3칸'], [0, 600, 2400, COL.terra.hex, '4칸']];
+  const mods = [[0, 0, 2400, COL.blue.hex, '4칸'], [2400, 0, 1800, COL.green.hex, '3칸'], [0, 600, 2400, COL.orange.hex, '4칸']];
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="모듈 세 개를 나비키로 이은 평면도">`;
   for (const [x0, y0, L, c, cells] of mods) {
     s += `<polygon points="${P(modOutline(x0, y0, L))}" fill="${c}" stroke="#1d1d1b" stroke-width="1"/>`;
